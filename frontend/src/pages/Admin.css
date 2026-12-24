@@ -1,0 +1,15 @@
+.ad { padding-bottom: 48px; }
+.ad .st-panel { margin-top: 20px; }
+.ad .st-panel h3 { font-size: 18px; margin-bottom: 14px; }
+.ad .st-report { padding: 18px 0; flex-wrap: wrap; }
+.ad .st-report strong { font-size: 14px; }
+.ad .st-report small { display: block; margin-top: 4px; font-size: 12px; }
+.ad .st-actions button { cursor: pointer; }
+.ad select, .ad input { height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: inherit; font-size: 13px; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.bar-row { display: grid; grid-template-columns: 130px 1fr 40px; align-items: center; gap: 12px; margin: 14px 0; font-size: 13px; }
+.bar-track { height: 12px; background: #eef0f8; border-radius: 99px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--primary); border-radius: 99px; }
+.cols { display: flex; align-items: flex-end; gap: 12px; height: 180px; }
+.col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; font-size: 11px; }
+.col i { display: block; width: 100%; max-width: 34px; background: var(--primary); border-radius: 8px 8px 0 0; }

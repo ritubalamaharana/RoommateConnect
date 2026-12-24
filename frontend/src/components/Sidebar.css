@@ -1,0 +1,30 @@
+.side { width: 237px; height: 100vh; position: sticky; top: 0; background: #fff; border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 22px 14px 0; }
+.side__logo { padding: 0 8px; font-size: 19px; margin-bottom: 30px; }
+.side__nav { display: flex; flex-direction: column; gap: 4px; }
+.side__link { display: flex; align-items: center; gap: 14px; padding: 11px 14px; border-radius: 12px; font-size: 14px; font-weight: 500; color: var(--muted); transition: background .2s, color .2s; }
+.side__link:hover { background: var(--bg-soft); color: var(--ink); }
+.side__link.active { background: #efe9ff; color: var(--primary); font-weight: 700; }
+.side__badge { margin-left: auto; font-style: normal; background: var(--primary); color: #fff; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; }
+
+.side__bottom { margin-top: auto; }
+.side__strength { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 0 2px 14px; }
+.side__strength small { display: block; font-size: 11px; color: var(--muted); }
+.side__strength strong { display: block; font-size: 13px; margin: 4px 0 10px; }
+.side__strength a { display: inline-block; margin-top: 14px; font-size: 11px; font-weight: 700; color: var(--primary); }
+.bar { height: 6px; background: #e4e7f2; border-radius: 999px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--teal); border-radius: 999px; }
+
+.side__user { display: flex; align-items: center; gap: 12px; padding: 14px 8px; border-top: 1px solid var(--line); color: var(--muted); }
+.side__user img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+.side__user div { flex: 1; min-width: 0; }
+.side__user strong { display: block; font-size: 13px; color: var(--ink); }
+.side__user small { font-size: 11px; }
+
+@media (max-width: 900px) { .side { display: none; } }
+
+.side__bottom { padding-bottom: 14px; }
+.side .side__bottom .side__link { width: 100%; margin-top: 4px; text-align: left; }
+.side .side__bottom button.side__link {
+  border: 0; background: transparent; box-shadow: none; font-family: inherit; cursor: pointer;
+}
+.side .side__bottom button.side__link:hover { background: rgba(229, 51, 61, .09); color: #d92d3a; transform: none; }

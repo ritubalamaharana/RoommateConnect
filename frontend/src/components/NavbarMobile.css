@@ -1,0 +1,12 @@
+.nav .nav__toggle, .nav .nav__links a.nav__mobile { display: none; }
+
+@media (max-width: 900px) {
+  .nav .nav__actions { display: none; }
+  .nav .nav__toggle { display: grid; place-items: center; width: 42px; height: 42px; border: 0; background: transparent; color: inherit; box-shadow: none; }
+  .nav .nav__links.open {
+    display: flex; flex-direction: column; gap: 18px;
+    position: absolute; top: 100%; left: 0; right: 0; padding: 20px 24px;
+    background: inherit; box-shadow: 0 16px 30px rgba(0, 0, 0, .12);
+  }
+  .nav .nav__links.open a.nav__mobile { display: block; }
+}

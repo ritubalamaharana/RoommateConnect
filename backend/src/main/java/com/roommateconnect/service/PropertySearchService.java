@@ -48,10 +48,10 @@ public class PropertySearchService {
 
     @Transactional(readOnly = true)
     public PageResponse<PropertySummary> search(Long userId, Filters f) {
-        activeUserService.loadActiveUser(userId);
+        if (userId != null) activeUserService.loadActiveUser(userId);
         validate(f);
 
-        UserProfile profile = profileRepository.findByUserId(userId).orElse(null);
+        UserProfile profile = userId == null ? null : profileRepository.findByUserId(userId).orElse(null);
 
         List<Amenity> amenities = f.amenities() == null ? List.of() : f.amenities().stream().distinct().toList();
         long amenityCount = amenities.size();
@@ -81,7 +81,6 @@ public class PropertySearchService {
         List<PropertySummary> items = ranked.subList(from, to).stream().map(this::toSummary).toList();
         return PageResponse.of(items, f.page(), f.size(), ranked.size());
     }
-
 
     private void validate(Filters f) {
         if (f.page() < 0 || f.page() > MAX_PAGE_NUMBER) {

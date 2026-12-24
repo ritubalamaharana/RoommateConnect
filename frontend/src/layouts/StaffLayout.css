@@ -1,0 +1,17 @@
+.sl { min-height: 100vh; background: var(--bg-soft); }
+.sl-head { position: sticky; top: 0; z-index: 20; height: 66px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 34px; }
+.sl-head .logo { font-size: 18px; white-space: nowrap; }
+.sl-right { display: flex; align-items: center; gap: 18px; }
+.sl-role { background: #efe9ff; color: var(--primary); font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 999px; }
+.sl-user { display: flex; align-items: center; gap: 10px; }
+.sl-user img { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; }
+.sl-user strong { font-size: 13px; }
+.sl-logout { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 13px; font-weight: 700; color: var(--ink); transition: border-color .2s, color .2s; }
+.sl-logout:hover { border-color: var(--primary); color: var(--primary); }
+.sl-main { padding: 0 34px 60px; }
+
+@media (max-width: 700px) {
+  .sl-head { padding: 0 16px; }
+  .sl-user strong { display: none; }
+  .sl-main { padding: 0 16px 40px; }
+}

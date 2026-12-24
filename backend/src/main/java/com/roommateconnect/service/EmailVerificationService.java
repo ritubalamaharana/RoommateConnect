@@ -7,8 +7,6 @@ import com.roommateconnect.exception.BadRequestException;
 import com.roommateconnect.repository.UserRepository;
 import com.roommateconnect.repository.VerificationTokenRepository;
 import com.roommateconnect.security.TokenUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,19 +18,20 @@ import java.util.Locale;
 @Service
 public class EmailVerificationService {
 
-    private static final Logger log = LoggerFactory.getLogger(EmailVerificationService.class);
-
     private final VerificationTokenRepository tokenRepository;
     private final UserRepository userRepository;
+    private final EmailService emailService;
     private final long expiryHours;
     private final String frontendUrl;
 
     public EmailVerificationService(VerificationTokenRepository tokenRepository,
                                     UserRepository userRepository,
+                                    EmailService emailService,
                                     @Value("${app.verification.expiry-hours}") long expiryHours,
                                     @Value("${app.frontend-url}") String frontendUrl) {
         this.tokenRepository = tokenRepository;
         this.userRepository = userRepository;
+        this.emailService = emailService;
         this.expiryHours = expiryHours;
         this.frontendUrl = frontendUrl;
     }
@@ -45,8 +44,9 @@ public class EmailVerificationService {
         token.setExpiresAt(LocalDateTime.now(ZoneOffset.UTC).plusHours(expiryHours));
         tokenRepository.save(token);
 
-        log.info("[EMAIL STUB] Verification link for userId={}: {}/verify-email?token={}",
-                user.getId(), frontendUrl, token.getToken());
+        emailService.sendLink(user.getEmail(), user.getFullName(), "Verify your email",
+                "Please confirm your email address.",
+                frontendUrl + "/verify-email?token=" + token.getToken());
     }
 
     @Transactional
@@ -66,6 +66,8 @@ public class EmailVerificationService {
     public void resend(String email) {
         userRepository.findByEmail(email.trim().toLowerCase(Locale.ROOT))
                 .filter(user -> !user.isEmailVerified() && user.getAccountStatus() == AccountStatus.ACTIVE)
+                .filter(user -> !tokenRepository.existsByUserAndCreatedAtAfter(
+                        user, LocalDateTime.now(ZoneOffset.UTC).minusMinutes(2)))
                 .ifPresent(this::sendVerification);
     }
 }

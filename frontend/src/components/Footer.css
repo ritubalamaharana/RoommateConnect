@@ -1,0 +1,8 @@
+.footer { background: #12132a; color: #fff; padding: 56px 0 64px; }
+.footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; }
+.footer h4 { font-size: 14px; margin-bottom: 16px; }
+.footer a { display: block; color: #8d93b2; font-size: 13px; margin-bottom: 14px; transition: color .2s; }
+.footer a:hover { color: #fff; }
+.footer__tag { color: #8d93b2; font-size: 13px; margin-top: 12px; }
+.logo--light b { color: #b9a0ff; }
+@media (max-width: 800px) { .footer__grid { grid-template-columns: 1fr 1fr; } }

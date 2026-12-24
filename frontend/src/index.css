@@ -1,0 +1,19 @@
+:root {
+  --primary: #6d00e0;
+  --primary-dark: #4b00a8;
+  --ink: #12122b;
+  --muted: #6b7290;
+  --line: #e8eaf2;
+  --bg-soft: #f6f8fd;
+  --green: #0f9d6b;
+  --mint: #e6f9f1;
+  --teal: #12b5a6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: "Inter", sans-serif; color: var(--ink); background: #fff; line-height: 1.5; }
+h1, h2, h3, h4 { font-family: "Manrope", sans-serif; letter-spacing: -0.02em; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; }
+img { max-width: 100%; display: block; }
+.container { width: min(1180px, 92%); margin: 0 auto; }       

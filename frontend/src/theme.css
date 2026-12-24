@@ -1,0 +1,15 @@
+.topbar { display: flex; justify-content: flex-end; align-items: center; padding: 18px 32px 0; }
+.bell { position: relative; display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.bell b { position: absolute; top: -6px; right: -6px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 99px; background: #e5484d; color: #fff; font-size: 10px; display: grid; place-items: center; }
+.themes { display: flex; gap: 10px; flex-wrap: wrap; }
+.themes button { padding: 12px 22px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-weight: 600; }
+.themes button.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+:root[data-theme="dark"] { --ink: #eceefa; --muted: #9aa1c0; --line: #2b2f47; --bg-soft: #10121d; --mint: #12362b; }
+:root[data-theme="dark"] body { background: #10121d; color: var(--ink); }
+:root[data-theme="dark"] :is(.side, .sl-head, .dh, .st-stat, .st-panel, .st-modal, .st-menu, .st-outline, .bell,
+  .card, .panel, .stat, .pcard, .rcard, .pg-search, .pg-filters, .pg-empty, .pv-list, .ms, .ms-input, .ms-chat__head,
+  .nt-list, .gr-card, .gr-form, .sl-logout, .home-card) { background: #181b2a; color: var(--ink); }
+:root[data-theme="dark"] :is(input, select, textarea) { background: #10121d; color: var(--ink); border-color: var(--line); }
+:root[data-theme="dark"] :is(.side__link.active, .st-stat__icon, .st-name span, .rcard__tags span, .chips span) { background: #2a2350; color: #c4a8ff; }
+:root[data-theme="dark"] .bar-track { background: #2b2f47; }

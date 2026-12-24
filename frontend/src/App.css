@@ -1,0 +1,29 @@
+/* Dashboard shell (used by layouts/DashboardLayout.jsx) */
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-content {
+  padding: 32px;
+}
+
+/* Public layout (landing / auth pages) */
+.public-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.public-layout > main { flex: 1; }
+
+@media (max-width: 900px) {
+  .dashboard-content { padding: 20px 16px; }
+}

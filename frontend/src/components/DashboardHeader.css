@@ -1,0 +1,10 @@
+.dh { position: sticky; top: 0; z-index: 20; height: 66px; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; }
+.dh__search { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 388px; height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); }
+.dh__search input { flex: 1; border: none; outline: none; font-family: inherit; font-size: 13px; background: transparent; color: var(--ink); }
+.dh__search input::placeholder { color: #b3b8cc; }
+.dh__search kbd { font-family: inherit; font-size: 10px; border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; color: var(--muted); }
+.dh__actions { display: flex; align-items: center; gap: 22px; }
+.dh__icon { position: relative; color: var(--muted); display: grid; place-items: center; transition: color .2s; }
+.dh__icon:hover { color: var(--primary); }
+.dh__dot { position: absolute; top: -2px; right: -1px; width: 7px; height: 7px; border-radius: 50%; background: #e5333d; }
+.dh__avatar img { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; }

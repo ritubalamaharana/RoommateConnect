@@ -1,0 +1,80 @@
+.roommate-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.roommate-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(18, 20, 43, .08); }
+
+.roommate-card__cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 165px;
+  background: linear-gradient(135deg, #eeeafe, #faf6ff);
+}
+
+.roommate-card__avatar {
+  width: 125px;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 62px 62px 18px 18px;
+}
+
+.match-pill {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .06);
+}
+.match-pill strong { display: block; color: var(--green); font-size: 16px; }
+.match-pill small { font-size: 10px; color: var(--muted); }
+
+.roommate-card__body { padding: 20px; display: grid; gap: 12px; }
+.roommate-card__body header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.roommate-card__body h3 { margin: 0; font-size: 18px; }
+.roommate-card__body p { margin: 0; font-size: 13px; line-height: 1.5; }
+
+.roommate-card__facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+}
+.roommate-card__facts dt { font-size: 10px; color: var(--muted); }
+.roommate-card__facts dd { margin: 2px 0 0; font-size: 12px; font-weight: 700; }
+.rcard { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: box-shadow .25s, transform .25s; }
+.rcard:hover { box-shadow: 0 16px 40px rgba(18, 18, 43, .08); transform: translateY(-3px); }
+
+.rcard__top { position: relative; height: 166px; display: flex; align-items: flex-end; justify-content: center; background: linear-gradient(135deg, #ebe6ff 0%, #f5f0ff 55%, #fbf9ff 100%); }
+.rcard__top img { width: 126px; height: 146px; object-fit: cover; border-radius: 63px 63px 16px 16px; }
+.rcard__match { position: absolute; top: 14px; right: 14px; background: #fff; border-radius: 14px; padding: 8px 14px; text-align: center; box-shadow: 0 8px 20px rgba(18, 18, 43, .08); }
+.rcard__match b { display: block; color: var(--green); font-size: 15px; }
+.rcard__match small { font-size: 10px; color: var(--muted); }
+
+.rcard__body { padding: 20px 22px 22px; }
+.rcard__head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.rcard__head h3 { font-size: 18px; font-weight: 600; }
+.rcard__role { background: #f0f1f6; color: #4a5070; font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 999px; white-space: nowrap; }
+.rcard__bio { font-size: 12px; color: var(--muted); margin: 10px 0 14px; }
+
+.rcard__facts { display: grid; grid-template-columns: 1.3fr 1fr .7fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.rcard__facts small { display: block; font-size: 9px; color: var(--muted); margin-bottom: 4px; }
+.rcard__facts strong { font-size: 11px; }
+
+.rcard__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.rcard__tags span { background: #efe9ff; color: var(--primary); font-size: 11px; font-weight: 700; padding: 7px 14px; border-radius: 999px; }
+
+.rcard__actions { display: flex; gap: 10px; }
+.rcard__connect, .rcard__msg { flex: 1; height: 42px; border-radius: 12px; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+.rcard__connect { background: var(--primary); color: #fff; box-shadow: 0 8px 18px rgba(109, 0, 224, .25); }
+.rcard__connect.sent { background: var(--mint); color: var(--green); box-shadow: none; }
+.rcard__msg { border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.rcard__msg:hover { border-color: var(--primary); color: var(--primary); }

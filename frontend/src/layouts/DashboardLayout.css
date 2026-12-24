@@ -1,0 +1,8 @@
+.dash { display: grid; grid-template-columns: 237px 1fr; min-height: 100vh; background: var(--bg-soft); }
+.dash__main { min-width: 0; }
+.dash__content { padding: 0 32px 48px; }
+@media (max-width: 900px) {
+  .dash { grid-template-columns: 1fr; }
+  .dash__content { padding: 0 18px 40px; }
+  .dh { padding: 0 18px; }
+}   

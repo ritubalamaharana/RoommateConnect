@@ -1,0 +1,38 @@
+/* Space above footer */
+.pg:has(.xh-search) { padding-bottom: 72px; }
+
+/* Search box: no inner box, hide hint while typing */
+.xh-search .pg-field { border-right: 0; }
+.xh-search .pg-field input:focus { outline: none; border: 0; box-shadow: none; }
+.xh-search .pg-field input:focus::placeholder { color: transparent; }
+
+/* Card actions */
+.pcard .xh-price { margin: 16px 0 12px; font-family: "Manrope", sans-serif; font-weight: 800; font-size: 20px; }
+.pcard .xh-price small { font-size: 11px; font-weight: 500; color: var(--muted); margin-left: 2px; }
+
+.pcard button.xh-main,
+.pcard button.xh-ghost {
+  width: 100%; height: 42px; border-radius: 12px; font-size: 14px; font-weight: 700;
+  border: 1px solid var(--primary); box-shadow: none; white-space: nowrap;
+}
+.pcard button.xh-main { background: var(--primary); color: #fff; }
+.pcard button.xh-ghost { background: transparent; color: var(--primary); }
+.pcard button.xh-main:disabled {
+  background: rgba(128, 128, 160, .16); border-color: transparent;
+  color: var(--muted); cursor: not-allowed;
+}
+
+.xh-picker label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.xh-picker input {
+  width: 100%; height: 42px; padding: 0 12px; margin-bottom: 10px; font: inherit;
+  border: 1px solid var(--line); border-radius: 12px; background: transparent; color: inherit;
+}
+.xh-row { display: flex; gap: 10px; }
+.xh-note { font-size: 13px; margin-top: 8px; color: var(--primary); }
+
+.pcard button.xh-report {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; margin-top: 12px; padding: 0; border: 0; background: none; box-shadow: none;
+  font-size: 12px; font-weight: 600; color: var(--muted);
+}
+.pcard button.xh-report:hover { color: #e5333d; }

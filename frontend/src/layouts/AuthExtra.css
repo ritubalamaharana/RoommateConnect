@@ -1,0 +1,6 @@
+.auth .auth__main a.auth__back {
+  display: inline-flex; align-items: center; gap: 8px; width: max-content;
+  padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 13px; font-weight: 700; color: var(--muted); text-decoration: none;
+}
+.auth .auth__main a.auth__back:hover { color: var(--primary); border-color: var(--primary); }

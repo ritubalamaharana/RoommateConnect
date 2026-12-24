@@ -65,7 +65,7 @@ public class PropertyController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
 
-        Long userId = Long.valueOf(jwt.getSubject());
+        Long userId = jwt == null ? null : Long.valueOf(jwt.getSubject());
         PropertySearchService.Filters filters = new PropertySearchService.Filters(
                 city, locality, minRent, maxRent, propertyType, availableBy, amenities, sort, page, size);
         return ResponseEntity.ok(ApiResponse.success("Search results", searchService.search(userId, filters)));

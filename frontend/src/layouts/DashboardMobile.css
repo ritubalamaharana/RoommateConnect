@@ -1,0 +1,16 @@
+.dash button.dash__toggle { display: none; }
+.dash__backdrop { display: none; }
+
+@media (max-width: 900px) {
+  .dash button.dash__toggle {
+    display: grid; place-items: center; position: fixed; top: 14px; left: 14px; z-index: 70;
+    width: 42px; height: 42px; padding: 0; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--card, #fff); color: var(--ink); box-shadow: none;
+  }
+  .dash.menu-open button.dash__toggle { left: 248px; }
+  .dash.menu-open .side {
+    display: flex; position: fixed; top: 0; left: 0; bottom: 0; z-index: 65;
+    height: 100dvh; overflow-y: auto;
+  }
+  .dash.menu-open .dash__backdrop { display: block; position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .4); }
+}

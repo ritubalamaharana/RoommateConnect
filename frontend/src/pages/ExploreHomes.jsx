@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Search, Check, Flag } from "lucide-react";
 import { api } from "../api/client";
 import { money, nice, useLoad } from "../api/useLoad";
 import fallback from "../assets/images/home1.jpg";
+import SaveButton from "../components/SaveButton";
 import "./Panel.css";
 import "../components/PropertyCard.css";
 import "./ExploreHomes.css";
@@ -137,13 +138,14 @@ export default function ExploreHomes() {
             <article className="pcard" key={h.id}>
               <div className="pcard__img">
                 <img src={h.coverImageUrl || fallback} alt={h.title} />
+                <SaveButton id={h.id} />
                 {h.verificationStatus === "VERIFIED" && (
                   <span className="pcard__verified"><Check size={13} /> Verified</span>
                 )}
               </div>
               <div className="pcard__body">
                 <small>{h.locality}, {h.city}</small>
-                <h3>{h.title}</h3>
+                <h3><Link to={`/dashboard/homes/${h.id}`} style={{ color: "inherit" }}>{h.title}</Link></h3>
                 <div className="pcard__meta">
                   <span>{nice(h.propertyType)}</span>
                   <span>

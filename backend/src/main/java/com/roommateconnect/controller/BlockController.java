@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.GetMapping;
 
 @RestController
 @RequestMapping("/api/v1/blocks")
@@ -18,6 +19,13 @@ import org.springframework.web.bind.annotation.RestController;
 public class BlockController {
 
     private final BlockService blockService;
+
+    @GetMapping
+    public ResponseEntity<ApiResponse<java.util.List<java.util.Map<String, Object>>>> list(
+            @AuthenticationPrincipal Jwt jwt) {
+        return ResponseEntity.ok(ApiResponse.success(
+                "Blocked users", blockService.list(Long.valueOf(jwt.getSubject()))));
+    }
 
     @PostMapping("/{userId}")
     public ResponseEntity<ApiResponse<Void>> block(

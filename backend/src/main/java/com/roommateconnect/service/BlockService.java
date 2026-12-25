@@ -20,6 +20,14 @@ public class BlockService {
     private final UserRepository userRepository;
     private final UserBlockRepository blockRepository;
 
+    @Transactional(readOnly = true)
+    public java.util.List<java.util.Map<String, Object>> list(Long userId) {
+        activeUserService.loadActiveUser(userId);
+        return userRepository.findAllById(blockRepository.findIdsBlockedBy(userId)).stream()
+                .map(u -> java.util.Map.<String, Object>of("id", u.getId(), "fullName", u.getFullName()))
+                .toList();
+    }
+
     @Transactional
     public void block(Long userId, Long targetId) {
         User me = activeUserService.loadActiveUser(userId);

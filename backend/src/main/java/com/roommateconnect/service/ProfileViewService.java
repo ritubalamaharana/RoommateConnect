@@ -26,6 +26,7 @@ public class ProfileViewService {
     private final UserProfileRepository profileRepository;
     private final RoommatePreferenceRepository preferenceRepository;
     private final ConnectionRequestRepository connectionRepository;
+    private final com.roommateconnect.repository.UserBlockRepository blockRepository;
 
     @Transactional(readOnly = true)
     public PublicProfileResponse viewProfile(Long viewerId, Long targetUserId) {
@@ -37,6 +38,11 @@ public class ProfileViewService {
 
         UserProfile profile = profileRepository.findByUserId(targetUserId)
                 .orElseThrow(() -> new NotFoundException(NOT_FOUND_MESSAGE));
+
+        if (blockRepository.existsByBlockerIdAndBlockedId(viewerId, targetUserId)
+                || blockRepository.existsByBlockerIdAndBlockedId(targetUserId, viewerId)) {
+            throw new NotFoundException(NOT_FOUND_MESSAGE);
+        }
 
         boolean isOwner = viewerId.equals(targetUserId);
         if (!isOwner && !canView(profile, viewerId, targetUserId)) {

@@ -24,6 +24,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import java.util.List;
 
 import java.math.BigDecimal;
 
@@ -41,6 +42,12 @@ public class GroupController {
         Long userId = Long.valueOf(jwt.getSubject());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.success("Group created", groupService.create(userId, request)));
+    }
+
+    @GetMapping("/mine")
+    public ResponseEntity<ApiResponse<List<GroupResponse>>> mine(@AuthenticationPrincipal Jwt jwt) {
+        Long userId = Long.valueOf(jwt.getSubject());
+        return ResponseEntity.ok(ApiResponse.success("My groups", groupService.mine(userId)));
     }
 
     @GetMapping

@@ -77,6 +77,14 @@ public class GroupService {
     }
 
     @Transactional(readOnly = true)
+    public List<GroupResponse> mine(Long userId) {
+        activeUserService.loadActiveUser(userId);
+        return groupRepository.findAllById(memberRepository.findActiveGroupIds(userId)).stream()
+                .map(g -> GroupResponse.of(g, memberRepository.findActiveMembers(g.getId()), userId))
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
     public GroupResponse get(Long viewerId, Long groupId) {
         activeUserService.loadActiveUser(viewerId);
         RoommateGroup group = findGroup(groupId);

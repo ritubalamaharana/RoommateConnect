@@ -7,6 +7,8 @@ import { useLoad } from "../api/useLoad";
 import { saveCurrentUser } from "../data/currentUser";
 import { applyTheme, getTheme } from "../theme";
 import PasswordInput from "../components/PasswordInput";
+import PhotoUpload from "../components/PhotoUpload";
+import BlockedUsers from "../components/BlockedUsers";
 import "./Settings.css";
 
 const profileKeys = [
@@ -18,12 +20,6 @@ const themes = [
   ["light", "Light", Sun],
   ["dark", "Dark", Moon],
   ["system", "System", Monitor],
-];
-
-const visibilityOptions = [
-  ["MEMBERS", "All members", "Any logged-in member can see your profile."],
-  ["CONNECTIONS_ONLY", "Connections only", "Only people you have connected with."],
-  ["HIDDEN", "Hidden", "No one else can open your profile."],
 ];
 
 function Card({ title, text, danger, children }) {
@@ -49,6 +45,12 @@ function Row({ title, text, children }) {
     </div>
   );
 }
+
+const visibilityOptions = [
+  ["MEMBERS", "All members", "Any logged-in member can see your profile."],
+  ["CONNECTIONS_ONLY", "Connections only", "Only people you have connected with."],
+  ["HIDDEN", "Hidden", "No one else can open your profile."],
+];
 
 function Privacy({ run }) {
   const { data, error, reload } = useLoad("/profiles/me");
@@ -213,6 +215,7 @@ export default function Settings() {
 
           {section === "account" && me && (
             <Card title="Account" text="Your basic details.">
+              <PhotoUpload userId={me.id} name={me.fullName} />
               <form onSubmit={saveName}>
                 <label className="sx-field">
                   Full name
@@ -262,7 +265,12 @@ export default function Settings() {
             </>
           )}
 
-          {section === "privacy" && <Privacy run={run} />}
+          {section === "privacy" && (
+            <>
+              <Privacy run={run} />
+              <BlockedUsers />
+            </>
+          )}
 
           {section === "appearance" && (
             <Card title="Appearance" text="Choose how RoomMate Connect looks.">

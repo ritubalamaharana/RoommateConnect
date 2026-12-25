@@ -1,40 +1,10 @@
 import { Link } from "react-router-dom";
-import { Search, User, Users, Heart, CalendarDays, ChevronRight } from "lucide-react";
+import { Search, Users, UserCheck, MessageSquare, CalendarDays, ChevronRight } from "lucide-react";
 import { useCurrentUser } from "../data/currentUser";
+import { money, useLoad } from "../api/useLoad";
+import fallback from "../assets/images/home1.jpg";
 import "./Dashboard.css";
-
-import aarav from "../assets/images/av_aarav.jpg";
-import nisha from "../assets/images/av_ananya.jpg";
-import rohan from "../assets/images/av_kunal.jpg";
-import meera from "../assets/images/av_sara.jpg";
-import home1 from "../assets/images/home1.jpg";
-import home2 from "../assets/images/home2.jpg";
-import home3 from "../assets/images/home3.jpg";
-
-const stats = [
-  { label: "Profile views", value: "128", note: "+12 this week", icon: User },
-  { label: "New matches", value: "18", note: "6 above 90%", icon: Users },
-  { label: "Saved homes", value: "7", note: "2 newly available", icon: Heart },
-  { label: "Upcoming visits", value: "2", note: "Next: Thu, 4 PM", icon: CalendarDays },
-];
-
-const matches = [
-  { name: "Aarav Mehta", info: "Product Designer · Indiranagar", pct: 94, img: aarav },
-  { name: "Nisha Kapoor", info: "Data Analyst · HSR Layout", pct: 91, img: nisha },
-  { name: "Rohan Iyer", info: "Software Engineer · Koramangala", pct: 87, img: rohan },
-];
-
-const messages = [
-  { name: "Aarav Mehta", text: "The place looks great! Thursday works.", time: "1h", unread: true, img: aarav },
-  { name: "Nisha Kapoor", text: "Should we create a group for this?", time: "2h", unread: true, img: nisha },
-  { name: "Rohan Iyer", text: "I sent you the property link.", time: "3h", unread: false, img: rohan },
-];
-
-const homes = [
-  { name: "The Indigo House", area: "Indiranagar, Bengaluru", price: "₹19,500", img: home1 },
-  { name: "Cedar Urban Living", area: "HSR Layout, Bengaluru", price: "₹16,800", img: home2 },
-  { name: "Parkside Coliving", area: "Koramangala, Bengaluru", price: "₹21,000", img: home3 },
-];
+import "./DashboardExtra.css";
 
 const greeting = () => {
   const h = new Date().getHours();
@@ -43,24 +13,67 @@ const greeting = () => {
   return "Good evening";
 };
 
-const todayLabel = () => {
-  const d = new Date();
-  const day = d.toLocaleDateString("en-US", { weekday: "long" });
-  const month = d.toLocaleDateString("en-US", { month: "long" });
-  return `${day}, ${d.getDate()} ${month}`.toUpperCase();
-};
+const todayLabel = () =>
+  new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }).toUpperCase();
+
+function Initial({ name }) {
+  return <span className="dv-initial">{name.trim().charAt(0).toUpperCase()}</span>;
+}
+
+function Panel({ title, to, linkText = "View all", children }) {
+  return (
+    <section className="panel">
+      <div className="panel__head">
+        <h3>{title}</h3>
+        {to && (
+          <Link to={to} className="panel__link">
+            {linkText} <ChevronRight size={15} />
+          </Link>
+        )}
+      </div>
+      {children}
+    </section>
+  );
+}
 
 export default function Dashboard() {
   const user = useCurrentUser();
-  const firstName = user.name.split(" ")[0];
+  const matches = useLoad("/matches/recommendations?size=3");
+  const homes = useLoad("/properties?size=3");
+  const chats = useLoad("/conversations");
+  const requests = useLoad("/connections/received?status=PENDING");
+  const connections = useLoad("/connections");
+  const visits = useLoad("/visits/my-requests");
+
+  const unread = (chats.data ?? []).reduce((total, c) => total + c.unreadCount, 0);
+  const upcoming = (visits.data ?? [])
+    .filter((v) => ["PENDING", "ACCEPTED", "RESCHEDULED"].includes(v.status))
+    .filter((v) => new Date(v.proposedDateTime) > new Date())
+    .sort((a, b) => a.proposedDateTime.localeCompare(b.proposedDateTime));
+
+  const nextVisit = upcoming[0]
+    ? new Date(upcoming[0].proposedDateTime).toLocaleString("en-IN", {
+        day: "numeric", month: "short", hour: "numeric", minute: "2-digit",
+      })
+    : "Nothing planned";
+
+  const stats = [
+    { label: "Matches", value: matches.data?.totalItems, note: "For your preferences", icon: Users, to: "/dashboard/find-roommates" },
+    { label: "Connections", value: connections.data?.length, note: `${requests.data?.length ?? 0} pending`, icon: UserCheck, to: "/dashboard/find-roommates" },
+    { label: "Unread messages", value: chats.data ? unread : undefined, note: "In your chats", icon: MessageSquare, to: "/dashboard/messages" },
+    { label: "Upcoming visits", value: visits.data ? upcoming.length : undefined, note: nextVisit, icon: CalendarDays, to: "/dashboard/visits" },
+  ];
+
+  const respond = (id, action) =>
+    requests.act(`/connections/${id}/${action}`, "PATCH").then(connections.reload);
 
   return (
     <div className="ov">
       <div className="ov__top">
         <div>
           <span className="ov__date">{todayLabel()}</span>
-          <h1>{greeting()}, {firstName}.</h1>
-          <p>Your next home is getting closer. Here’s what’s new.</p>
+          <h1>{greeting()}, {user.name.split(" ")[0]}.</h1>
+          <p>Here’s what’s happening with your search.</p>
         </div>
         <Link to="/dashboard/find-roommates" className="ov__cta">
           <Search size={17} /> Find matches
@@ -68,107 +81,87 @@ export default function Dashboard() {
       </div>
 
       <div className="stats">
-        {stats.map(({ label, value, note, icon: Icon }) => (
-          <div className="stat" key={label}>
+        {stats.map(({ label, value, note, icon: Icon, to }) => (
+          <Link className="stat" key={label} to={to}>
             <span className="stat__icon"><Icon size={22} strokeWidth={1.8} /></span>
             <div>
               <small>{label}</small>
-              <strong>{value}</strong>
+              <strong>{value ?? "–"}</strong>
               <em>{note}</em>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
 
       <div className="ov__grid">
         <div className="ov__col">
-          <section className="panel">
-            <div className="panel__head">
-              <div>
-                <h3>Top roommate matches</h3>
-                <p>Based on your lifestyle and move preferences</p>
-              </div>
-              <Link to="/dashboard/find-roommates" className="panel__link">
-                View all <ChevronRight size={15} />
-              </Link>
-            </div>
-
-            {matches.map((m) => (
-              <div className="row" key={m.name}>
-                <div className="avatar">
-                  <img src={m.img} alt={m.name} />
-                  <i />
-                </div>
+          <Panel title="Top roommate matches" to="/dashboard/find-roommates">
+            {matches.data?.items.length === 0 && <p className="dv-empty">No matches yet.</p>}
+            {matches.error && (
+              <p className="dv-empty">
+                {matches.error} <Link to="/dashboard/profile">Complete your profile</Link>
+              </p>
+            )}
+            {matches.data?.items.map((m) => (
+              <div className="row" key={m.userId}>
+                <Initial name={m.fullName} />
                 <div className="row__info">
-                  <strong>{m.name}</strong>
-                  <small>{m.info}</small>
+                  <strong>{m.fullName}</strong>
+                  <small>{m.preferredLocality || m.preferredCity}</small>
                 </div>
-                <div className="pct"><b>{m.pct}%</b><small>match</small></div>
+                <div className="pct"><b>{Math.round(m.compatibilityScore)}%</b><small>match</small></div>
                 <Link to="/dashboard/find-roommates" className="btn-outline">View</Link>
               </div>
             ))}
-          </section>
+          </Panel>
 
-          <section className="panel">
-            <div className="panel__head">
-              <h3>Homes picked for you</h3>
-              <Link to="/dashboard/explore-homes" className="panel__link">
-                View all <ChevronRight size={15} />
-              </Link>
-            </div>
-
-            {homes.map((h) => (
-              <div className="row" key={h.name}>
-                <img className="thumb" src={h.img} alt={h.name} />
+          <Panel title="Homes" to="/dashboard/explore-homes">
+            {homes.data?.items.length === 0 && <p className="dv-empty">No homes listed yet.</p>}
+            {homes.data?.items.map((h) => (
+              <div className="row" key={h.id}>
+                <img className="thumb" src={h.coverImageUrl || fallback} alt={h.title} />
                 <div className="row__info">
-                  <strong>{h.name}</strong>
-                  <small>{h.area}</small>
+                  <strong>{h.title}</strong>
+                  <small>{h.locality}, {h.city}</small>
                 </div>
-                <div className="price">{h.price}<small>/ month</small></div>
+                <div className="price">{money(h.monthlyRent)}<small>/ month</small></div>
                 <Link to="/dashboard/explore-homes" className="btn-outline">View</Link>
               </div>
             ))}
-          </section>
+          </Panel>
         </div>
 
         <div className="ov__col">
-          <section className="panel">
-            <div className="panel__head">
-              <h3>Recent messages</h3>
-              <Link to="/dashboard/messages" className="panel__link">See all</Link>
-            </div>
-
-            {messages.map((m) => (
-              <div className="row row--msg" key={m.name}>
-                <img className="thumb thumb--round" src={m.img} alt={m.name} />
+          <Panel title="Recent messages" to="/dashboard/messages" linkText="See all">
+            {chats.data?.length === 0 && <p className="dv-empty">No messages yet.</p>}
+            {chats.data?.slice(0, 3).map((c) => (
+              <Link className="row row--msg" key={c.id} to={`/dashboard/messages?c=${c.id}`}>
+                <Initial name={c.title} />
                 <div className="row__info">
-                  <strong>{m.name}</strong>
-                  <small>{m.text}</small>
+                  <strong>{c.title}</strong>
+                  <small>{c.lastMessage?.content ?? "Say hello"}</small>
                 </div>
-                <div className="msg-meta">
-                  <small>{m.time}</small>
-                  {m.unread && <i />}
+                {c.unreadCount > 0 && <div className="msg-meta"><i /></div>}
+              </Link>
+            ))}
+          </Panel>
+
+          <Panel title="Connection requests">
+            {requests.error && <p className="dv-empty">{requests.error}</p>}
+            {requests.data?.length === 0 && <p className="dv-empty">No new requests.</p>}
+            {requests.data?.map((r) => (
+              <div className="dv-request" key={r.id}>
+                <div className="row row--msg">
+                  <Initial name={r.sender.fullName} />
+                  <div className="row__info"><strong>{r.sender.fullName}</strong></div>
+                </div>
+                <div className="req-actions">
+                  <button type="button" className="req-accept" onClick={() => respond(r.id, "accept")}>Accept</button>
+                  <button type="button" className="req-decline" onClick={() => respond(r.id, "reject")}>Decline</button>
                 </div>
               </div>
             ))}
-          </section>
-
-          <section className="panel">
-            <div className="panel__head">
-              <h3>Connection requests</h3>
-            </div>
-            <div className="row row--msg">
-              <img className="thumb thumb--round" src={meera} alt="Meera Shah" />
-              <div className="row__info">
-                <strong>Meera Shah</strong>
-                <small className="green">83% compatible</small>
-              </div>
-            </div>
-            <div className="req-actions">
-              <button type="button" className="req-accept">Accept</button>
-              <button type="button" className="req-decline">Decline</button>
-            </div>
-          </section>
+          </Panel>
         </div>
       </div>
     </div>

@@ -34,6 +34,7 @@ public class AuthService {
     private final JwtService jwtService;
     private final RefreshTokenService refreshTokenService;
     private final EmailVerificationService emailVerificationService;
+    private final LoginAttemptService loginAttempts;
 
     @Transactional
     public UserResponse register(RegisterRequest request) {
@@ -70,12 +71,15 @@ public class AuthService {
     public AuthResponse login(LoginRequest request) {
         String email = request.email().trim().toLowerCase(Locale.ROOT);
 
-        User user = userRepository.findByEmailWithRoles(email)
-                .orElseThrow(() -> new UnauthorizedException("Invalid email or password"));
+        loginAttempts.check(email);
 
-        if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+        User user = userRepository.findByEmailWithRoles(email).orElse(null);
+
+        if (user == null || !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+            loginAttempts.failed(email);
             throw new UnauthorizedException("Invalid email or password");
         }
+        loginAttempts.succeeded(email);
 
         if (user.getAccountStatus() == AccountStatus.SUSPENDED) {
             throw new ForbiddenException("This account is suspended");

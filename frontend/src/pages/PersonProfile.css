@@ -1,0 +1,25 @@
+.pp { max-width: 820px; padding: 24px 0 48px; }
+.pp-card { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-bottom: 16px; }
+.pp-card h2 { font-size: 16px; margin-bottom: 14px; }
+.pp-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.pp-initial { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; font-size: 26px; font-weight: 800; background: rgba(109, 0, 224, .12); color: var(--primary); }
+.pp-name { flex: 1; min-width: 160px; }
+.pp-name h1 { font-size: 24px; }
+.pp-name p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.pp-score { background: var(--mint); color: var(--green); font-weight: 800; font-size: 13px; padding: 7px 14px; border-radius: 999px; }
+.pp-actions { display: flex; gap: 10px; width: 100%; flex-wrap: wrap; }
+.pp .pp-btn, .pp button.pp-back {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 10px;
+  border: 1px solid var(--primary); background: var(--primary); color: #fff; font-size: 13px; font-weight: 700;
+  box-shadow: none; text-decoration: none;
+}
+.pp button.pp-back { background: transparent; border-color: var(--line); color: var(--muted); margin-bottom: 16px; }
+.pp button.pp-btn--danger { background: transparent; border-color: #d92d3a; color: #d92d3a; }
+.pp button.pp-btn:disabled { opacity: .55; }
+.pp dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+.pp dt { font-size: 12px; color: var(--muted); }
+.pp dd { font-size: 14px; font-weight: 700; margin: 4px 0 0; }
+.pp-reason { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.pp-reason strong { min-width: 130px; }
+.pp-reason span { color: var(--muted); }
+.pp-error { background: #fff1f2; color: #c0262d; padding: 12px 16px; border-radius: 10px; font-size: 13px; margin-bottom: 16px; }

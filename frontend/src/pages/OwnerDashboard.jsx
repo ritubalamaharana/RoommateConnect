@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Plus, Home, LayoutGrid, CalendarDays, Check, MoreHorizontal } from "lucide-react";
 import { api } from "../api/client";
 import { money, nice, useLoad } from "../api/useLoad";
@@ -8,6 +9,7 @@ import "./Staff.css";
 const empty = { title: "", city: "", locality: "", monthlyRent: "", beds: "1" };
 
 export default function OwnerDashboard() {
+  const tab = useSearchParams()[0].get("tab") || "overview";
   const listings = useLoad("/properties/my-listings");
   const visits = useLoad("/visits/my-requests?role=OWNER");
   const [modal, setModal] = useState(false);
@@ -81,7 +83,7 @@ export default function OwnerDashboard() {
       <div className="st-top">
         <div>
           <span className="st-eyebrow">Provider workspace</span>
-          <h1>Property owner dashboard</h1>
+          <h1>{tab === "listings" ? "My listings" : tab === "visits" ? "Visit requests" : "Property owner dashboard"}</h1>
           <p className="st-sub">Manage listings and scheduled visits.</p>
         </div>
         <button type="button" className="st-add" onClick={() => setModal(true)}>
@@ -91,7 +93,7 @@ export default function OwnerDashboard() {
 
       {(listings.error || visits.error) && <div className="st-error">{listings.error || visits.error}</div>}
 
-      <div className="st-stats">
+      {tab === "overview" && <div className="st-stats">
         {stats.map(({ label, value, note, icon: Icon }) => (
           <div className="st-stat" key={label}>
             <span className="st-stat__icon"><Icon size={22} strokeWidth={1.8} /></span>
@@ -102,10 +104,10 @@ export default function OwnerDashboard() {
             </div>
           </div>
         ))}
-      </div>
+      </div>}
 
-      <div className="st-grid">
-        <section className="st-panel">
+      <div className="st-grid" style={tab === "overview" ? undefined : { gridTemplateColumns: "1fr" }}>
+        {tab !== "visits" && <section className="st-panel">
           <div className="st-panel__head">
             <div>
               <h3>Your listings</h3>
@@ -151,9 +153,9 @@ export default function OwnerDashboard() {
               </div>
             );
           })}
-        </section>
+        </section>}
 
-        <section className="st-panel">
+        {tab !== "listings" && <section className="st-panel">
           <div className="st-panel__head">
             <h3>Visit requests</h3>
           </div>
@@ -173,7 +175,7 @@ export default function OwnerDashboard() {
               </div>
             </div>
           ))}
-        </section>
+        </section>}
       </div>
 
       {modal && (

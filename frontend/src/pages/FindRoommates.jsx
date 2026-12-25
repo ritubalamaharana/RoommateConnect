@@ -1,25 +1,84 @@
 import { useState } from "react";
-import { Search, CalendarDays } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Search, CalendarDays, UserPlus, Clock, Check } from "lucide-react";
+import { api } from "../api/client";
 import { money, nice, useLoad } from "../api/useLoad";
+import Avatar from "../components/Avatar";
+import MyConnections from "../components/MyConnections";
 import "./Panel.css";
 import "../components/RoommateCard.css";
+import "./FindRoommates.css";
 
 const rooms = ["PRIVATE_ROOM", "SHARED_ROOM", "ENTIRE_FLAT", "ANY"];
 
-const avatar = (name) =>
-  "data:image/svg+xml;utf8," +
-  encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300'><rect width='400' height='300' fill='#efe9ff'/>` +
-    `<text x='50%' y='52%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-size='100' font-weight='700' fill='#6d00e0'>` +
-    `${name.trim().charAt(0).toUpperCase()}</text></svg>`
-  );
-
 export default function FindRoommates() {
+  const navigate = useNavigate();
   const { data, error } = useLoad("/matches/recommendations?size=20");
   const [where, setWhere] = useState("");
   const [moveIn, setMoveIn] = useState("");
   const [types, setTypes] = useState([]);
   const [sort, setSort] = useState("match");
+  const received = useLoad("/connections/received?status=PENDING");
+  const sent = useLoad("/connections/sent");
+  const accepted = useLoad("/connections");
+  const [busyId, setBusyId] = useState(null);
+  const [actionError, setActionError] = useState("");
+
+  const requests = received.data ?? [];
+
+  const refresh = () => Promise.all([received.reload(), sent.reload(), accepted.reload()]);
+
+  const run = async (id, url, method, body) => {
+    setBusyId(id);
+    setActionError("");
+    try {
+      await api(url, { method, body });
+    } catch (e) {
+      setActionError(e.message);
+    }
+    await refresh();
+    setBusyId(null);
+  };
+
+  const respond = (request, action) =>
+    run(request.sender.id, `/connections/${request.id}/${action}`, "PATCH");
+
+  // What to show at the bottom of a person's card
+  const connectionButton = (userId) => {
+    const isConnected = (accepted.data ?? []).some(
+      (c) => c.sender.id === userId || c.receiver.id === userId
+    );
+    if (isConnected) return <span className="fr-status ok"><Check size={16} /> Connected</span>;
+
+    const incoming = requests.find((c) => c.sender.id === userId);
+    if (incoming)
+      return (
+        <div className="fr-actions">
+          <button type="button" className="fr-btn" disabled={busyId === userId}
+            onClick={() => respond(incoming, "accept")}>Accept</button>
+          <button type="button" className="fr-btn fr-btn--ghost" disabled={busyId === userId}
+            onClick={() => respond(incoming, "reject")}>Decline</button>
+        </div>
+      );
+
+    const mine = (sent.data ?? []).find((c) => c.receiver.id === userId);
+    if (mine?.status === "PENDING")
+      return <span className="fr-status"><Clock size={16} /> Request sent</span>;
+    if (mine?.status === "REJECTED")
+      return <span className="fr-status">Request declined</span>;
+
+    return (
+      <button type="button" className="fr-btn" disabled={busyId === userId}
+        onClick={() => run(userId, "/connections", "POST", { receiverId: userId })}>
+        <UserPlus size={16} /> {busyId === userId ? "Sending..." : "Connect"}
+      </button>
+    );
+  };
+
+  // Clicking anywhere on a card opens the profile; buttons and links keep their own action
+  const openProfile = (e, userId) => {
+    if (!e.target.closest("button, a")) navigate(`/dashboard/people/${userId}`);
+  };
 
   const q = where.trim().toLowerCase();
   const list = (data?.items ?? []).filter(
@@ -57,6 +116,28 @@ export default function FindRoommates() {
         <button type="submit" className="pg-submit">Search matches</button>
       </form>
 
+      {actionError && <div className="fr-error" role="alert">{actionError}</div>}
+
+      {requests.length > 0 && (
+        <section className="fr-requests">
+          <h3>Connection requests ({requests.length})</h3>
+          {requests.map((r) => (
+            <div className="fr-request" key={r.id}>
+              <Avatar userId={r.sender.id} name={r.sender.fullName} />
+              <strong><Link to={`/dashboard/people/${r.sender.id}`}>{r.sender.fullName}</Link></strong>
+              <div className="fr-actions">
+                <button type="button" className="fr-btn" disabled={busyId === r.sender.id}
+                  onClick={() => respond(r, "accept")}>Accept</button>
+                <button type="button" className="fr-btn fr-btn--ghost" disabled={busyId === r.sender.id}
+                  onClick={() => respond(r, "reject")}>Decline</button>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      <MyConnections connections={accepted.data ?? []} />
+
       <div className="pg-results">
         <p>
           <strong>{list.length} compatible {list.length === 1 ? "person" : "people"}</strong>{" "}
@@ -88,9 +169,10 @@ export default function FindRoommates() {
         <div className="pg-grid pg-grid--2">
           {list.length === 0 && <div className="pg-empty">No matches yet.</div>}
           {list.map((p) => (
-            <article className="rcard" key={p.userId}>
+            <article className="rcard" key={p.userId} style={{ cursor: "pointer" }}
+              onClick={(e) => openProfile(e, p.userId)}>
               <div className="rcard__top">
-                <img src={avatar(p.fullName)} alt={p.fullName} />
+                <Avatar userId={p.userId} name={p.fullName} size={126} />
                 <span className="rcard__match">
                   <b>{Math.round(p.compatibilityScore)}%</b>
                   <small>match</small>
@@ -98,7 +180,7 @@ export default function FindRoommates() {
               </div>
               <div className="rcard__body">
                 <div className="rcard__head">
-                  <h3>{p.fullName}</h3>
+                  <h3><Link to={`/dashboard/people/${p.userId}`} style={{ color: "inherit" }}>{p.fullName}</Link></h3>
                   <span className="rcard__role">{nice(p.occupation)}</span>
                 </div>
                 <div className="rcard__facts">
@@ -109,6 +191,7 @@ export default function FindRoommates() {
                 <div className="rcard__tags">
                   {p.topReasons.map((r) => <span key={r}>{r}</span>)}
                 </div>
+                {connectionButton(p.userId)}
               </div>
             </article>
           ))}

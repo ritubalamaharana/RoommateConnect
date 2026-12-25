@@ -23,6 +23,9 @@ import Account from "./pages/Account";
 import Settings from "./pages/Settings";
 import OwnerDashboard from "./pages/OwnerDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
+import PersonProfile from "./pages/PersonProfile";
+import PropertyDetail from "./pages/PropertyDetail";
+import SavedHomes from "./pages/SavedHomes";
 
 export default function App() {
   return (
@@ -53,6 +56,9 @@ export default function App() {
           <Route path="find-roommates" element={<FindRoommates />} />
           <Route path="explore-homes" element={<ExploreHomes />} />
           <Route path="groups" element={<Groups />} />
+          <Route path="people/:id" element={<PersonProfile />} />
+          <Route path="homes/:id" element={<PropertyDetail />} />
+          <Route path="saved" element={<SavedHomes />} />
           <Route path="messages" element={<Messages />} />
           <Route path="visits" element={<PropertyVisits />} />
           <Route path="notifications" element={<Notifications />} />

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import Avatar from "../components/Avatar";
 import { api } from "../api/client";
-import { nice } from "../api/useLoad";
+import { nice, useLoad } from "../api/useLoad";
 import { saveCurrentUser, useCurrentUser } from "../data/currentUser";
 import "./profile.css";
 
@@ -26,9 +27,22 @@ const habits = [
 const pick = (list, source) => Object.fromEntries(list.map(([k]) => [k, source[k] ?? ""]));
 const clean = (obj) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, v === "" ? null : v]));
 
+const toastStyle = (text) => {
+  const ok = text.endsWith("saved.");
+  const busy = text.endsWith("...");
+  return {
+    position: "fixed", left: "50%", bottom: 28, transform: "translateX(-50%)", zIndex: 50,
+    padding: "12px 20px", borderRadius: 12, fontSize: 14, fontWeight: 700, color: "#fff",
+    background: ok ? "#0f9f7a" : busy ? "#555b75" : "#d92d20",
+    boxShadow: "0 10px 30px rgba(0, 0, 0, .2)",
+  };
+};
+
 export default function Profile() {
   const user = useCurrentUser();
   const fileRef = useRef(null);
+  const { data: me } = useLoad("/auth/me");
+  const [hasPhoto, setHasPhoto] = useState(false);
   const [form, setForm] = useState(null);
   const [editing, setEditing] = useState(false);
   const [message, setMessage] = useState("");
@@ -40,11 +54,18 @@ export default function Profile() {
       .catch((e) => setMessage(e.message));
   }, []);
 
+  // Success messages disappear on their own
+  useEffect(() => {
+    if (!message.endsWith("saved.")) return;
+    const timer = setTimeout(() => setMessage(""), 2500);
+    return () => clearTimeout(timer);
+  }, [message]);
+
   if (!form) return <p>{message || "Loading..."}</p>;
 
   const all = [...fields, ...habits];
-  const filled = all.filter(([k]) => form[k] !== "").length + (form.bio ? 1 : 0);
-  const strength = Math.round((filled / (all.length + 1)) * 100);
+  const filled = all.filter(([k]) => form[k] !== "").length + (form.bio ? 1 : 0) + (hasPhoto ? 1 : 0);
+  const strength = Math.round((filled / (all.length + 2)) * 100);
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -65,12 +86,21 @@ export default function Profile() {
     }
   };
 
-  const handlePhoto = (e) => {
+  const handlePhoto = async (e) => {
     const file = e.target.files[0];
+    e.target.value = "";
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => saveCurrentUser({ photo: reader.result });
-    reader.readAsDataURL(file);
+    if (file.size > 5 * 1024 * 1024) return setMessage("Maximum photo size is 5 MB.");
+    const body = new FormData();
+    body.append("file", file);
+    setMessage("Uploading photo...");
+    try {
+      await api("/photos/me", { method: "POST", body });
+      window.dispatchEvent(new Event("photo-changed"));
+      setMessage("Photo saved.");
+    } catch (err) {
+      setMessage(err.message);
+    }
   };
 
   const empty = <span className="empty">Not added yet</span>;
@@ -97,11 +127,11 @@ export default function Profile() {
       <div className="profile__grid">
         <div className="profile__main">
           <div className="profile__photo">
-            <img src={user.photo} alt={user.name} />
+            <Avatar userId={me?.id} name={user.name} size={110} onStatus={setHasPhoto} />
             <button type="button" className="profile__edit-photo" onClick={() => fileRef.current.click()}>
               Edit photo
             </button>
-            <input ref={fileRef} type="file" accept="image/*" hidden onChange={handlePhoto} />
+            <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={handlePhoto} />
           </div>
 
           <div className="profile__head">
@@ -114,7 +144,11 @@ export default function Profile() {
               {editing ? "Save changes" : "Edit profile"}
             </button>
           </div>
-          {message && <p>{message}</p>}
+          {message && (
+            <div role="status" style={toastStyle(message)}>
+              {message.endsWith("saved.") ? "✓ " : ""}{message}
+            </div>
+          )}
 
           <section className="profile__section">
             <h3>About me</h3>
@@ -143,7 +177,7 @@ export default function Profile() {
               <b>{strength}%</b>
               <div className="bar"><span style={{ width: `${strength}%` }} /></div>
             </div>
-            <p>Fill in more details to get better matches.</p>
+            <p>{hasPhoto ? "Fill in more details to get better matches." : "Add a profile photo to get better matches."}</p>
           </div>
           <div className="card">
             <h4>Profile visibility</h4>

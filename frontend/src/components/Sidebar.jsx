@@ -1,13 +1,16 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { LayoutGrid, Users, Home, UsersRound, MessageSquare, CalendarDays, Settings, LogOut } from "lucide-react";
+import { LayoutGrid, Users, Home, Heart, UsersRound, MessageSquare, CalendarDays, Settings, LogOut } from "lucide-react";
 import { useCurrentUser } from "../data/currentUser";
+import { useLoad } from "../api/useLoad";
 import { logout } from "../api/auth";
+import Avatar from "./Avatar";
 import "./Sidebar.css";
 
 const links = [
   { to: "/dashboard", label: "Overview", icon: LayoutGrid, end: true },
   { to: "/dashboard/find-roommates", label: "Find roommates", icon: Users },
   { to: "/dashboard/explore-homes", label: "Explore homes", icon: Home },
+  { to: "/dashboard/saved", label: "Saved homes", icon: Heart },
   { to: "/dashboard/groups", label: "Groups", icon: UsersRound },
   { to: "/dashboard/messages", label: "Messages", icon: MessageSquare },
   { to: "/dashboard/visits", label: "Property visits", icon: CalendarDays },
@@ -15,6 +18,7 @@ const links = [
 
 export default function Sidebar() {
   const currentUser = useCurrentUser();
+  const { data: me } = useLoad("/auth/me");
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -41,7 +45,7 @@ export default function Sidebar() {
 
       <div className="side__bottom">
         <Link to="/dashboard/profile" className="side__user">
-          <img src={currentUser.photo} alt={currentUser.name} />
+          <Avatar userId={me?.id} name={currentUser.name} size={46} />
           <div>
             <strong>{currentUser.name}</strong>
             <small>{currentUser.headline}</small>

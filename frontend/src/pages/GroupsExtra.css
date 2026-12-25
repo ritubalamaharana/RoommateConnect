@@ -1,0 +1,33 @@
+.gx { padding: 32px 0; }
+.gx h1 { font-size: 30px; }
+.gx h2 { font-size: 18px; margin: 28px 0 12px; }
+.gx h3 { font-size: 17px; }
+.gx-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.gx-top p, .gx-muted, .gx-empty { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.gx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+.gx-card { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.gx-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; font-size: 14px; }
+.gx-count { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; margin-top: 14px; }
+.gx-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.gx-chips span { background: rgba(109, 0, 224, .1); color: var(--primary); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+.gx-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.gx-line .gx-actions { margin-top: 0; }
+.gx-invite { display: flex; gap: 10px; margin-top: 14px; }
+.gx-invite select { flex: 1; min-width: 0; }
+.gx-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; align-items: end; }
+.gx-form label { font-size: 13px; font-weight: 600; }
+.gx-form input, .gx-invite select {
+  height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--card, #fff); color: var(--ink); font: inherit; font-size: 13px;
+}
+.gx-form input { display: block; width: 100%; margin-top: 6px; }
+.gx button.gx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px;
+  border: 1px solid var(--primary); border-radius: 10px; background: var(--primary); color: #fff;
+  font-size: 13px; font-weight: 700; box-shadow: none;
+}
+.gx button.gx-btn.ghost { background: transparent; color: var(--primary); }
+.gx button.gx-btn.danger { background: transparent; border-color: #d92d3a; color: #d92d3a; }
+.gx button.gx-btn:disabled { opacity: .55; }
+.gx-note { padding: 12px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; margin-bottom: 14px; background: #fff1f2; color: #c0262d; }
+.gx-note.ok { background: var(--mint); color: var(--green); }

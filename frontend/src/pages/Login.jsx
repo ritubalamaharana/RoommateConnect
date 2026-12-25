@@ -1,35 +1,23 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { User, Building2 } from "lucide-react";
 import { homeFor } from "../routes/roleHome";
 import { login, logout } from "../api/auth";
 import { setLoggedInUser } from "../data/currentUser";
 import PasswordInput from "../components/PasswordInput";
 import "./Auth.css";
 
-const roles = [
-  { key: "seeker", label: "User", icon: User, sub: "Your next move is waiting." },
-  { key: "owner", label: "Owner", icon: Building2, sub: "Manage your listings, inquiries and visits." },
-];
-
-const adminRole = { key: "admin", label: "Admin", sub: "Staff access only." };
+// The account decides which dashboard opens
+const categoryOf = (roles) =>
+  roles.includes("ADMIN") ? "admin" : roles.includes("OWNER") ? "owner" : "seeker";
 
 export default function Login({ adminOnly = false }) {
   const navigate = useNavigate();
   const from = useLocation().state?.from;
-  const [role, setRole] = useState(adminOnly ? "admin" : "seeker");
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const current = adminOnly ? adminRole : roles.find((r) => r.key === role);
-
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
-
-  const chooseRole = (key) => {
-    setRole(key);
-    setError("");
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -37,14 +25,17 @@ export default function Login({ adminOnly = false }) {
     setBusy(true);
     try {
       const user = await login(form.email.trim(), form.password);
-      const allowed = { seeker: ["SEEKER", "TENANT"], owner: ["OWNER"], admin: ["ADMIN"] };
-      if (!allowed[role].some((r) => user.roles.includes(r))) {
+      const category = categoryOf(user.roles);
+
+      // Admins use only the admin page, and nobody else can use it
+      if (adminOnly !== (category === "admin")) {
         await logout();
-        setError(adminOnly ? "This is not an admin account." : `This account cannot log in as ${current.label}. Choose another tab.`);
+        setError(adminOnly ? "This account is not an admin." : "Email or password is incorrect.");
         return;
       }
-      setLoggedInUser({ name: user.fullName, email: user.email, category: role });
-      navigate(role === "seeker" && from?.startsWith("/dashboard") ? from : homeFor(role));
+
+      setLoggedInUser({ name: user.fullName, email: user.email, category });
+      navigate(category === "seeker" && from?.startsWith("/dashboard") ? from : homeFor(category));
     } catch (err) {
       setError(err.message);
     } finally {
@@ -55,25 +46,8 @@ export default function Login({ adminOnly = false }) {
   return (
     <>
       <h1 className="form-title">{adminOnly ? "Admin login" : "Welcome back"}</h1>
-      <p className="form-sub">{current.sub}</p>
+      <p className="form-sub">{adminOnly ? "Staff access only." : "Your next move is waiting."}</p>
       {from && <div className="form-error">Please log in to continue.</div>}
-
-      {!adminOnly && (
-        <div className="role-tabs" role="tablist" aria-label="Log in as" style={{ gridTemplateColumns: "1fr 1fr" }}>
-          {roles.map(({ key, label, icon: Icon }) => (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              aria-selected={role === key}
-              className={"role-tab" + (role === key ? " active" : "")}
-              onClick={() => chooseRole(key)}
-            >
-              <Icon size={16} strokeWidth={2} /> {label}
-            </button>
-          ))}
-        </div>
-      )}
 
       <form onSubmit={handleSubmit}>
         {error && <div className="form-error">{error}</div>}
@@ -97,7 +71,7 @@ export default function Login({ adminOnly = false }) {
         )}
 
         <button type="submit" className="auth-btn" disabled={busy}>
-          {busy ? "Logging in..." : `Log in as ${current.label}`}
+          {busy ? "Logging in..." : "Log in"}
         </button>
       </form>
 

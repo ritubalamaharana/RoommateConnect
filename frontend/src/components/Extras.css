@@ -1,0 +1,10 @@
+.av { border-radius: 50%; object-fit: cover; flex: none; display: inline-grid; place-items: center; background: rgba(109, 0, 224, .12); color: var(--primary); font-weight: 800; }
+.profile__photo span.av { border-radius: 24px; border: 4px solid #fff; background: #efe9ff; box-shadow: 0 10px 24px rgba(18, 18, 43, .12); }
+.ph { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+.ph-btn { padding: 9px 16px; border: 1px solid var(--primary); border-radius: 10px; color: var(--primary); font-size: 13px; font-weight: 700; cursor: pointer; }
+.ph button.ph-remove { border: 0; background: none; box-shadow: none; color: var(--muted); font-size: 13px; font-weight: 700; }
+.ph small { color: var(--muted); }
+.pcard__img { position: relative; }
+button.sv { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: #fff; color: #555b75; box-shadow: 0 4px 12px rgba(0, 0, 0, .15); }
+button.sv.on { color: #e5333d; }
+.sv-wrap { position: relative; }

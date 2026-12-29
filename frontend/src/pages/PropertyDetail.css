@@ -9,5 +9,57 @@
 .pd-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .pd-chips span { background: rgba(109, 0, 224, .1); color: var(--primary); font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
 .pd-visit { display: flex; gap: 10px; flex-wrap: wrap; }
-.pd-visit input { height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--ink); font: inherit; }
+.pd-visit input, .pd-visit select { height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--ink); font: inherit; }
 .pp button.pd-report { margin-top: 16px; padding: 0; border: 0; background: none; box-shadow: none; color: #d92d3a; font-size: 12px; font-weight: 700; }
+/* two columns: photos and details on the left, price and visit box on the right */
+.pp.pd-page { max-width: 1120px; }
+.pd-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 20px; align-items: start; }
+.pd-side { position: sticky; top: 16px; }
+.pd-side h1 { font-size: 24px; }
+.pd-place { display: flex; align-items: center; gap: 5px; }
+.pd-book { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.pd-book h2 { font-size: 15px; margin-bottom: 12px; }
+.pd-book .pd-visit { flex-direction: column; }
+.pd-book .pd-visit input, .pd-book .pd-visit select, .pd-book .pd-visit .pp-btn { width: 100%; }
+.pd-left .pd-main { height: 400px; }
+@media (max-width: 1000px) {
+    .pd-layout { grid-template-columns: 1fr; }
+    .pd-side { position: static; }
+    .pd-left .pd-main { height: 260px; }
+}
+.pd-book .pd-visit .pp-btn { display: flex; justify-content: center; align-items: center; height: 42px; }
+
+/* photo and booking box share one height; details sit below, side by side */
+.pp.pd-page { max-width: 1180px; }
+.pd-layout { grid-template-columns: minmax(0, 1fr) 340px; align-items: stretch; margin-bottom: 18px; }
+.pd-side { position: static; display: flex; }
+.pd-side .pp-card { flex: 1; margin: 0; display: flex; flex-direction: column; }
+.pd-book { margin-top: auto; }
+.pd-left { display: flex; flex-direction: column; }
+.pd-left .sv-wrap { flex: 1; position: relative; min-height: 420px; }
+.pd-left .pd-main { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.pd-left .pd-thumbs { margin: 10px 0 0; }
+.pd-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+.pd-info .pp-card { margin: 0; }
+@media (max-width: 1000px) {
+    .pd-layout { grid-template-columns: 1fr; }
+    .pd-left .sv-wrap { min-height: 260px; }
+    .pd-info { grid-template-columns: 1fr; }
+}
+.pd-side .pp-score { align-self: flex-start; }
+
+/* fit on one screen: no extra space at the bottom, slightly shorter photo */
+.pp.pd-page { padding: 0; }
+.dash__content:has(.pd-page) { padding-bottom: 20px; }
+.pd-left .sv-wrap { min-height: 360px; }
+.pd-page .pp-back { margin-bottom: 12px; }
+@media (max-width: 1000px) { .pd-left .sv-wrap { min-height: 240px; } }
+
+/* Details across the full width, the remaining cards share the next row */
+.pd-info { display: flex; flex-wrap: wrap; }
+.pd-info .pp-card { flex: 1 1 290px; }
+.pd-info .pp-card:first-child { flex-basis: 100%; }
+.pd-info .pp-card:first-child dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+.pd-info p { font-size: 14px; }
+.pd-info .pp-reason { flex-wrap: wrap; gap: 4px; }
+.pd-visit select option { background: var(--card, #fff); color: var(--ink); }

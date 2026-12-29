@@ -1,31 +1,57 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { Heart, MapPin } from "lucide-react";
 import { money, useLoad } from "../api/useLoad";
 import fallback from "../assets/images/home1.jpg";
-import "./Dashboard.css";
+import "./Panel.css";
+import "../components/PropertyCard.css";
+import "./ExploreHomes.css";
+import "../components/Extras.css";
 
 export default function SavedHomes() {
-  const { data, error, act } = useLoad("/saved");
+    const { data, error, act } = useLoad("/saved");
+    const navigate = useNavigate();
 
-  return (
-    <div className="ov">
-      <section className="panel">
-        <div className="panel__head"><h3>Saved homes</h3></div>
-        {error && <p>{error}</p>}
-        {data?.length === 0 && <p>No saved homes yet. Tap the heart on a home.</p>}
-        {data?.map((h) => (
-          <div className="row" key={h.id}>
-            <img className="thumb" src={h.coverImageUrl || fallback} alt={h.title} />
-            <div className="row__info">
-              <strong>{h.title}</strong>
-              <small>{h.locality}, {h.city} · {money(h.monthlyRent)} / month</small>
+    const openHome = (e, id) => {
+        if (!e.target.closest("button, a")) navigate(`/dashboard/homes/${id}`);
+    };
+
+    return (
+        <div className="pg">
+            <span className="pg-eyebrow">Your shortlist</span>
+            <h1>Saved homes</h1>
+            <p className="pg-sub">
+                {data ? `${data.length} ${data.length === 1 ? "home" : "homes"} saved` : "Loading..."}
+            </p>
+            {error && <p role="alert">{error}</p>}
+
+            <div className="pg-grid xh-grid" style={{ marginTop: 24 }}>
+                {data?.length === 0 && (
+                    <div className="pg-empty">
+                        No saved homes yet. Tap the heart on a home you like.{" "}
+                        <Link className="xh-link" to="/dashboard/explore-homes">Explore homes</Link>
+                    </div>
+                )}
+                {data?.map((h) => (
+                    <article className="pcard" key={h.id} onClick={(e) => openHome(e, h.id)}>
+                        <div className="pcard__img">
+                            <img src={h.coverImageUrl || fallback} alt={h.title} />
+                            <button type="button" className="sv on" aria-label="Remove from saved"
+                                    title="Remove from saved" onClick={() => act(`/saved/${h.id}`, "DELETE")}>
+                                <Heart size={18} fill="currentColor" />
+                            </button>
+                            <p className="xh-tag">{money(h.monthlyRent)}<small> / month</small></p>
+                        </div>
+                        <div className="pcard__body">
+                            <h3><Link to={`/dashboard/homes/${h.id}`} style={{ color: "inherit" }}>{h.title}</Link></h3>
+                            <p className="xh-place">
+                                <MapPin size={14} />
+                                {h.locality && h.locality !== h.city ? `${h.locality}, ${h.city}` : h.city}
+                            </p>
+                            <Link className="sh-view" to={`/dashboard/homes/${h.id}`}>View details</Link>
+                        </div>
+                    </article>
+                ))}
             </div>
-            <Link className="btn-outline" to={`/dashboard/homes/${h.id}`}>View</Link>
-            <button type="button" className="btn-outline" onClick={() => act(`/saved/${h.id}`, "DELETE")}>
-              Remove
-            </button>
-          </div>
-        ))}
-      </section>
-    </div>
-  );
+        </div>
+    );
 }

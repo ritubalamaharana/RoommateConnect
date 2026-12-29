@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { BedDouble, Camera, Sparkles, UserRound } from "lucide-react";
 import Avatar from "../components/Avatar";
 import { api } from "../api/client";
-import { nice, useLoad } from "../api/useLoad";
+import { money, nice, useLoad } from "../api/useLoad";
 import { saveCurrentUser, useCurrentUser } from "../data/currentUser";
 import "./profile.css";
 
@@ -27,6 +28,16 @@ const habits = [
 const pick = (list, source) => Object.fromEntries(list.map(([k]) => [k, source[k] ?? ""]));
 const clean = (obj) => Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, v === "" ? null : v]));
 
+// "VERY_TIDY" -> "Very tidy", 5000 -> "₹5,000", "2026-12-31" -> "31 Dec 2026"
+const title = (v) => nice(v).replace(/^./, (c) => c.toUpperCase());
+const show = (value, type) => {
+  if (Array.isArray(type)) return title(value);
+  if (type === "number") return money(value);
+  if (type === "date")
+    return new Date(`${value}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  return value.charAt(0).toUpperCase() + value.slice(1);
+};
+
 const toastStyle = (text) => {
   const ok = text.endsWith("saved.");
   const busy = text.endsWith("...");
@@ -44,14 +55,15 @@ export default function Profile() {
   const { data: me } = useLoad("/auth/me");
   const [hasPhoto, setHasPhoto] = useState(false);
   const [form, setForm] = useState(null);
+  const [saved, setSaved] = useState(null);
   const [editing, setEditing] = useState(false);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
     Promise.all([api("/profiles/me"), api("/profiles/preferences")])
-      .then(([p, h]) =>
-        setForm({ bio: p.bio ?? "", visible: p.showInRecommendations, ...pick(fields, p), ...pick(habits, h) }))
-      .catch((e) => setMessage(e.message));
+        .then(([p, h]) =>
+            setForm({ bio: p.bio ?? "", visible: p.showInRecommendations, ...pick(fields, p), ...pick(habits, h) }))
+        .catch((e) => setMessage(e.message));
   }, []);
 
   // Success messages disappear on their own
@@ -79,11 +91,22 @@ export default function Profile() {
       await api("/profiles/preferences", { method: "PUT", body: clean(pick(habits, next)) });
       saveCurrentUser({ about: next.bio });
       setForm(next);
+      setSaved(null);
       setEditing(false);
       setMessage("Profile saved.");
     } catch (e) {
       setMessage(e.message);
     }
+  };
+
+  const startEdit = () => {
+    setSaved(form);
+    setEditing(true);
+  };
+
+  const cancel = () => {
+    setForm(saved);
+    setEditing(false);
   };
 
   const handlePhoto = async (e) => {
@@ -106,93 +129,102 @@ export default function Profile() {
   const empty = <span className="empty">Not added yet</span>;
 
   const item = ([key, label, type]) => (
-    <div key={key}>
-      <small>{label}</small>
-      {!editing ? (
-        <strong>{form[key] === "" ? empty : Array.isArray(type) ? nice(form[key]) : form[key]}</strong>
-      ) : Array.isArray(type) ? (
-        <select className="profile__input" name={key} value={form[key]} onChange={change}>
-          <option value="">Select</option>
-          {type.map((o) => <option key={o} value={o}>{nice(o)}</option>)}
-        </select>
-      ) : (
-        <input className="profile__input" type={type} name={key} value={form[key]} onChange={change} />
-      )}
-    </div>
+      <div key={key}>
+        <small>{label}</small>
+        {!editing ? (
+            <strong>{form[key] === "" ? empty : show(String(form[key]), type)}</strong>
+        ) : Array.isArray(type) ? (
+            <select className="profile__input" name={key} value={form[key]} onChange={change}>
+              <option value="">Select</option>
+              {type.map((o) => <option key={o} value={o}>{title(o)}</option>)}
+            </select>
+        ) : (
+            <input className="profile__input" type={type} name={key} value={form[key]} onChange={change} />
+        )}
+      </div>
   );
 
   return (
-    <div className="profile">
-      <div className="profile__banner" />
-      <div className="profile__grid">
-        <div className="profile__main">
-          <div className="profile__photo">
-            <Avatar userId={me?.id} name={user.name} size={110} onStatus={setHasPhoto} />
-            <button type="button" className="profile__edit-photo" onClick={() => fileRef.current.click()}>
-              Edit photo
-            </button>
-            <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={handlePhoto} />
-          </div>
-
+      <div className="profile">
+        <header className="profile__hero">
+          <div className="profile__banner" />
           <div className="profile__head">
+            <div className="profile__photo">
+              <Avatar userId={me?.id} name={user.name} size={112} onStatus={setHasPhoto} />
+              <button type="button" className="profile__edit-photo" aria-label="Change photo" title="Change photo"
+                      onClick={() => fileRef.current.click()}>
+                <Camera size={16} />
+              </button>
+              <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={handlePhoto} />
+            </div>
             <div className="profile__who">
               <h1>{user.name}</h1>
-              <p>{user.headline}</p>
-              <p className="profile__email">{user.email}</p>
+              <p><span className="profile__tag">{user.headline}</span> <span className="profile__email">{user.email}</span></p>
             </div>
-            <button type="button" className="profile__btn" onClick={() => (editing ? save(form) : setEditing(true))}>
-              {editing ? "Save changes" : "Edit profile"}
-            </button>
+            <div className="profile__actions">
+              {editing && <button type="button" className="profile__cancel" onClick={cancel}>Cancel</button>}
+              <button type="button" className="profile__btn" onClick={() => (editing ? save(form) : startEdit())}>
+                {editing ? "Save changes" : "Edit profile"}
+              </button>
+            </div>
           </div>
-          {message && (
+        </header>
+
+        {message && (
             <div role="status" style={toastStyle(message)}>
               {message.endsWith("saved.") ? "✓ " : ""}{message}
             </div>
-          )}
+        )}
 
-          <section className="profile__section">
-            <h3>About me</h3>
-            {editing ? (
-              <textarea name="bio" rows={4} value={form.bio} onChange={change} />
-            ) : (
-              <p className="profile__about">{form.bio || empty}</p>
-            )}
-          </section>
+        <div className="profile__grid">
+          <div className="profile__main">
+            <section className="profile__section">
+              <h3><UserRound size={18} /> About me</h3>
+              {editing ? (
+                  <textarea name="bio" rows={4} value={form.bio} onChange={change} />
+              ) : (
+                  <p className="profile__about">{form.bio || empty}</p>
+              )}
+            </section>
 
-          <section className="profile__section">
-            <h3>Home preferences</h3>
-            <div className="prefs">{fields.map(item)}</div>
-          </section>
+            <section className="profile__section">
+              <h3><BedDouble size={18} /> Home preferences</h3>
+              <div className="prefs">{fields.map(item)}</div>
+            </section>
 
-          <section className="profile__section">
-            <h3>Lifestyle</h3>
-            <div className="prefs">{habits.map(item)}</div>
-          </section>
+            <section className="profile__section">
+              <h3><Sparkles size={18} /> Lifestyle</h3>
+              <div className="prefs">{habits.map(item)}</div>
+            </section>
+          </div>
+
+          <aside className="profile__side">
+            <div className="card">
+              <h4>Profile strength</h4>
+              <div className="strength">
+                <b>{strength}%</b>
+                <div className="bar"><span style={{ width: `${strength}%` }} /></div>
+              </div>
+              <p>
+                {strength === 100
+                    ? "Great! Your profile is complete."
+                    : hasPhoto ? "Fill in more details to get better matches." : "Add a profile photo to get better matches."}
+              </p>
+            </div>
+            <div className="card">
+              <h4>Profile visibility</h4>
+              <p>Let compatible members discover your profile.</p>
+              <div className="toggle-row">
+                <button type="button" role="switch" aria-checked={form.visible}
+                        className={"toggle" + (form.visible ? " on" : "")}
+                        onClick={() => save({ ...form, visible: !form.visible })}>
+                  <span />
+                </button>
+                <small>{form.visible ? "Visible to matches" : "Hidden"}</small>
+              </div>
+            </div>
+          </aside>
         </div>
-
-        <aside className="profile__side">
-          <div className="card">
-            <h4>Profile strength</h4>
-            <div className="strength">
-              <b>{strength}%</b>
-              <div className="bar"><span style={{ width: `${strength}%` }} /></div>
-            </div>
-            <p>{hasPhoto ? "Fill in more details to get better matches." : "Add a profile photo to get better matches."}</p>
-          </div>
-          <div className="card">
-            <h4>Profile visibility</h4>
-            <p>Let compatible members discover your profile.</p>
-            <div className="toggle-row">
-              <button type="button" role="switch" aria-checked={form.visible}
-                className={"toggle" + (form.visible ? " on" : "")}
-                onClick={() => save({ ...form, visible: !form.visible })}>
-                <span />
-              </button>
-              <small>{form.visible ? "Visible to matches" : "Hidden"}</small>
-            </div>
-          </div>
-        </aside>
       </div>
-    </div>
   );
 }

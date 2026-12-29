@@ -29,7 +29,7 @@ export default function AdminLayout() {
       <aside className="side">
         <div className="logo side__logo">
           <span className="logo__icon"><i></i><i></i></span>
-          <span>RoomMate <b>Connect</b></span>
+          <span>Roommate<b>Connect</b></span>
         </div>
 
         <nav className="side__nav">

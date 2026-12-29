@@ -11,5 +11,5 @@
   .card, .panel, .stat, .pcard, .rcard, .pg-search, .pg-filters, .pg-empty, .pv-list, .ms, .ms-input, .ms-chat__head,
   .nt-list, .gr-card, .gr-form, .sl-logout, .home-card) { background: #181b2a; color: var(--ink); }
 :root[data-theme="dark"] :is(input, select, textarea) { background: #10121d; color: var(--ink); border-color: var(--line); }
-:root[data-theme="dark"] :is(.side__link.active, .st-stat__icon, .st-name span, .rcard__tags span, .chips span) { background: #2a2350; color: #c4a8ff; }
+:root[data-theme="dark"] :is(.side__link.active, .st-stat__icon, .st-name span, .rcard__tags span, .chips span) { background: #23504c; color: #bee9e6; }
 :root[data-theme="dark"] .bar-track { background: #2b2f47; }

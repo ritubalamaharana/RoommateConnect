@@ -3,7 +3,7 @@
 .side__nav { display: flex; flex-direction: column; gap: 4px; }
 .side__link { display: flex; align-items: center; gap: 14px; padding: 11px 14px; border-radius: 12px; font-size: 14px; font-weight: 500; color: var(--muted); transition: background .2s, color .2s; }
 .side__link:hover { background: var(--bg-soft); color: var(--ink); }
-.side__link.active { background: #efe9ff; color: var(--primary); font-weight: 700; }
+.side__link.active { background: #eefaf9; color: var(--primary); font-weight: 700; }
 .side__badge { margin-left: auto; font-style: normal; background: var(--primary); color: #fff; font-size: 11px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; }
 
 .side__bottom { margin-top: auto; }
@@ -28,3 +28,4 @@
   border: 0; background: transparent; box-shadow: none; font-family: inherit; cursor: pointer;
 }
 .side .side__bottom button.side__link:hover { background: rgba(229, 51, 61, .09); color: #d92d3a; transform: none; }
+.side__logo { font-size: 17px; white-space: nowrap; padding: 0; }

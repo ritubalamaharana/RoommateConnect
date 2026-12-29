@@ -77,7 +77,7 @@ export default function Login({ adminOnly = false }) {
 
       {!adminOnly && (
         <p className="form-switch">
-          New to RoomMate Connect? <Link to="/register">Create an account</Link>
+          New to RoommateConnect? <Link to="/register">Create an account</Link>
         </p>
       )}
     </>

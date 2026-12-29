@@ -10,12 +10,12 @@
   transition: border-color .2s, box-shadow .2s;
 }
 .field input::placeholder { color: #a3a8bf; }
-.field input:focus, .field select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(109, 0, 224, .12); }
+.field input:focus, .field select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 119, 110, .12); }
 
 .form-error { background: #fff1f2; color: #c0262d; border: 1px solid #ffd3d6; border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-bottom: 16px; }
 .form-success { background: var(--mint); color: var(--green); border-radius: 10px; padding: 12px 14px; font-size: 13px; margin-bottom: 16px; }
 
-.auth-btn { width: 100%; height: 46px; border-radius: 12px; background: var(--primary); color: #fff; font-size: 14px; font-weight: 700; box-shadow: 0 10px 22px rgba(109, 0, 224, .3); transition: transform .2s; }
+.auth-btn { width: 100%; height: 46px; border-radius: 12px; background: var(--primary); color: #fff; font-size: 14px; font-weight: 700; box-shadow: 0 10px 22px rgba(15, 119, 110, .3); transition: transform .2s; }
 .auth-btn:hover { transform: translateY(-2px); }
 
 .forgot-row { text-align: right; margin: -6px 0 18px; }
@@ -28,7 +28,7 @@
 .role-tab:hover { color: var(--ink); }
 .role-tab.active { background: #fff; color: var(--primary); font-weight: 700; box-shadow: 0 4px 12px rgba(18, 18, 43, .08); }
 
-.dev-hint { margin-top: 24px; padding: 14px 16px; border: 1px dashed #c9c3ff; border-radius: 14px; background: #faf8ff; font-size: 11px; line-height: 1.6; color: var(--muted); }
+.dev-hint { margin-top: 24px; padding: 14px 16px; border: 1px dashed #d2f0ed; border-radius: 14px; background: #fafdfd; font-size: 11px; line-height: 1.6; color: var(--muted); }
 .dev-hint strong { color: var(--ink); }
 .dev-hint button { display: block; margin-top: 10px; height: 36px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 12px; font-weight: 700; color: var(--primary); }
 .dev-hint button:hover { border-color: var(--primary); }

@@ -9,11 +9,11 @@
 
 .ms-item { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: none; text-align: left; border-left: 3px solid transparent; }
 .ms-item:hover { background: var(--bg-soft); }
-.ms-item.active { background: #f0ebff; }
+.ms-item.active { background: #f0faf9; }
 .ms-avatar { position: relative; flex: none; }
 .ms-avatar img { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; }
 .ms-avatar i { position: absolute; right: -2px; bottom: -2px; width: 10px; height: 10px; border-radius: 50%; background: #22c55e; border: 2px solid #fff; }
-.ms-initials { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #efe9ff; color: var(--primary); font-size: 13px; font-weight: 700; }
+.ms-initials { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #eefaf9; color: var(--primary); font-size: 13px; font-weight: 700; }
 .ms-initials--lg { width: 70px; height: 70px; font-size: 22px; border-radius: 20px; margin: 0 auto; }
 .ms-item__text { flex: 1; min-width: 0; }
 .ms-item__text strong { display: block; font-size: 12px; }
@@ -36,7 +36,7 @@
 .ms-bubble.them { align-self: flex-start; background: #fff; border: 1px solid var(--line); }
 .ms-bubble.them small { color: var(--muted); }
 .ms-bubble.me { align-self: flex-end; background: var(--primary); color: #fff; }
-.ms-bubble.me small { color: #e5d8ff; }
+.ms-bubble.me small { color: #e2f5f4; }
 
 .ms-prop { align-self: flex-start; display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px 14px 8px 8px; max-width: 70%; }
 .ms-prop img { width: 56px; height: 48px; border-radius: 8px; object-fit: cover; }

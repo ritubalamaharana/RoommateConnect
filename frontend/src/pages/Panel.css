@@ -9,7 +9,7 @@
 .pg-field span { display: flex; flex-direction: column; flex: 1; }
 .pg-field small { font-size: 10px; color: var(--muted); }
 .pg-field input { border: none; outline: none; font-family: inherit; font-size: 13px; color: var(--ink); background: transparent; width: 100%; padding: 2px 0; }
-.pg-submit { height: 46px; padding: 0 26px; border-radius: 12px; background: var(--primary); color: #fff; font-size: 14px; font-weight: 700; box-shadow: 0 10px 22px rgba(109, 0, 224, .3); white-space: nowrap; }
+.pg-submit { height: 46px; padding: 0 26px; border-radius: 12px; background: var(--primary); color: #fff; font-size: 14px; font-weight: 700; box-shadow: 0 10px 22px rgba(15, 119, 110, .3); white-space: nowrap; }
 
 .pg-results { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 13px; }
 .pg-results span { color: var(--muted); }

@@ -22,7 +22,7 @@
 .pv-status.past { background: #eef0f6; color: var(--muted); }
 
 .pv-actions { display: flex; align-items: center; gap: 12px; flex: none; }
-.pv-accept { height: 38px; padding: 0 18px; border-radius: 10px; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; box-shadow: 0 8px 18px rgba(109, 0, 224, .25); }
+.pv-accept { height: 38px; padding: 0 18px; border-radius: 10px; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; box-shadow: 0 8px 18px rgba(15, 119, 110, .25); }
 .pv-ghost { display: inline-grid; place-items: center; height: 38px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 12px; font-weight: 700; }
 .pv-ghost:hover { border-color: var(--primary); color: var(--primary); }
 .pv-link { background: none; font-size: 12px; font-weight: 700; color: var(--muted); }

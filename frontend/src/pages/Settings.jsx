@@ -273,7 +273,7 @@ export default function Settings() {
           )}
 
           {section === "appearance" && (
-            <Card title="Appearance" text="Choose how RoomMate Connect looks.">
+            <Card title="Appearance" text="Choose how RoommateConnect looks.">
               <div className="sx-themes">
                 {themes.map(([id, label, Icon]) => (
                   <button key={id} type="button" className={theme === id ? "on" : ""}

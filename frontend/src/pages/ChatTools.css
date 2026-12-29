@@ -12,7 +12,7 @@
 .ct-reactions span { padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: #222; font-size: 13px; }
 .ct-menu { padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, .14); }
 .ct-menu button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: none; color: #333; font-size: 17px; cursor: pointer; }
-.ct-menu button:hover, .ct-menu button.on { background: #efe9ff; }
+.ct-menu button:hover, .ct-menu button.on { background: #eefaf9; }
 .ct-menu button.ct-delete { color: #d92d20; }
 .ct-pin { margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
 .ct-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }

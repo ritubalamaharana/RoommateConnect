@@ -30,7 +30,7 @@ export default function Sidebar() {
     <aside className="side">
       <Link to="/" className="logo side__logo">
         <span className="logo__icon"><i></i><i></i></span>
-        <span>RoomMate <b>Connect</b></span>
+        <span>Roommate<b>Connect</b></span>
       </Link>
 
       <nav className="side__nav">

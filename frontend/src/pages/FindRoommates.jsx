@@ -273,7 +273,7 @@ export default function FindRoommates() {
                           {p.userId === topId && <span className="fr-badge">⭐ Top match</span>}
                           <Avatar userId={p.userId} name={p.fullName} size={72} />
                           <span className="fr-ring"
-                                style={{ background: `conic-gradient(${scoreColor(p.compatibilityScore)} ${p.compatibilityScore * 3.6}deg, #e6e4f2 0deg)` }}>
+                                style={{ background: `conic-gradient(${scoreColor(p.compatibilityScore)} ${p.compatibilityScore * 3.6}deg, #e4f2f1 0deg)` }}>
                       <span>
                         <b style={{ color: scoreColor(p.compatibilityScore) }}>{Math.round(p.compatibilityScore)}%</b>
                         <small>match</small>

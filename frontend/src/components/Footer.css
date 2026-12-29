@@ -4,5 +4,5 @@
 .footer a { display: block; color: #8d93b2; font-size: 13px; margin-bottom: 14px; transition: color .2s; }
 .footer a:hover { color: #fff; }
 .footer__tag { color: #8d93b2; font-size: 13px; margin-top: 12px; }
-.logo--light b { color: #b9a0ff; }
+.logo--light b { color: #b8e7e3; }
 @media (max-width: 800px) { .footer__grid { grid-template-columns: 1fr 1fr; } }

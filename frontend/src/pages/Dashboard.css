@@ -4,12 +4,12 @@
 .ov__date { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--primary); margin-bottom: 12px; }
 .ov__top h1 { font-size: 38px; font-weight: 600; }
 .ov__top p { color: var(--muted); font-size: 14px; margin-top: 8px; }
-.ov__cta { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 24px; border-radius: 12px; background: var(--primary); color: #fff; font-size: 14px; font-weight: 700; box-shadow: 0 10px 22px rgba(109, 0, 224, .3); transition: transform .2s; }
+.ov__cta { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 24px; border-radius: 12px; background: var(--primary); color: #fff; font-size: 14px; font-weight: 700; box-shadow: 0 10px 22px rgba(15, 119, 110, .3); transition: transform .2s; }
 .ov__cta:hover { transform: translateY(-2px); }
 
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 30px 0 22px; }
 .stat { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-.stat__icon { width: 48px; height: 48px; border-radius: 14px; background: #efe9ff; color: var(--primary); display: grid; place-items: center; flex: none; }
+.stat__icon { width: 48px; height: 48px; border-radius: 14px; background: #eefaf9; color: var(--primary); display: grid; place-items: center; flex: none; }
 .stat small { display: block; font-size: 12px; color: var(--muted); }
 .stat strong { display: block; font-family: "Manrope", sans-serif; font-size: 28px; font-weight: 600; line-height: 1.2; }
 .stat em { font-style: normal; font-size: 11px; color: var(--green); }

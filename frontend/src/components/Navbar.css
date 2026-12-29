@@ -2,7 +2,7 @@
 .nav__inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
 .logo { display: flex; align-items: center; gap: 10px; font-family: "Manrope", sans-serif; font-weight: 700; font-size: 18px; }
 .logo b { color: var(--primary); font-weight: 700; }
-.logo__icon { width: 32px; height: 32px; border-radius: 10px; background: var(--primary); display: flex; align-items: flex-end; justify-content: center; gap: 4px; padding: 7px; box-shadow: 0 6px 14px rgba(109,0,224,.35); }
+.logo__icon { width: 32px; height: 32px; border-radius: 10px; background: var(--primary); display: flex; align-items: flex-end; justify-content: center; gap: 4px; padding: 7px; box-shadow: 0 6px 14px rgba(15, 119, 110,.35); }
 .logo__icon i { width: 6px; background: #fff; border-radius: 2px; }
 .logo__icon i:first-child { height: 11px; }
 .logo__icon i:last-child { height: 17px; }
@@ -13,7 +13,9 @@
 .nav__login { font-size: 14px; font-weight: 600; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 10px; font-size: 14px; font-weight: 600; transition: transform .2s, box-shadow .2s; }
 .btn:hover { transform: translateY(-2px); }
-.btn--primary { background: var(--primary); color: #fff; box-shadow: 0 8px 20px rgba(109,0,224,.3); }
+.btn--primary { background: var(--primary); color: #fff; box-shadow: 0 8px 20px rgba(15, 119, 110,.3); }
 .btn--ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
 .btn--white { background: #fff; color: var(--primary-dark); }
 @media (max-width: 900px) { .nav__links { display: none; } }
+.logo__icon { width: 36px; height: 36px; padding: 0; background: url("/favicon.svg") center / cover no-repeat; box-shadow: none; }
+.logo__icon i { display: none; }

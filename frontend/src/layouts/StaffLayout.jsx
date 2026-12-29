@@ -37,7 +37,7 @@ export default function StaffLayout({ label }) {
       <aside className={"side" + (open ? " side--open" : "")}>
         <Link to="/owner" className="logo side__logo" onClick={close}>
           <span className="logo__icon"><i></i><i></i></span>
-          <span>RoomMate <b>Connect</b></span>
+          <span>Roommate<b>Connect</b></span>
         </Link>
 
         <nav className="side__nav">

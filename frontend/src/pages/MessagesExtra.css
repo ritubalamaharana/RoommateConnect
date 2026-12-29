@@ -1,6 +1,6 @@
 .ms.msx { grid-template-columns: 280px 1fr; height: calc(100vh - 130px); margin-top: 0; background: var(--card, #fff); }
 .msx .ms-chat__head, .msx .ms-input, .msx .ms-bubble.them { background: var(--card, #fff); }
-.msx .ms-item.active { background: rgba(109, 0, 224, .1); }
+.msx .ms-item.active { background: rgba(15, 119, 110, .1); }
 .msx .ms-item { color: var(--ink); }
 .msx .ms-bubble { overflow-wrap: anywhere; white-space: pre-wrap; }
 .msx-hint { padding: 20px; font-size: 13px; color: var(--muted); }

@@ -41,7 +41,7 @@ button:disabled { opacity: .6; cursor: wait; }
   background: var(--card); color: var(--ink); font: inherit; font-size: 14px;
 }
 .st-panel__head select, .st-panel__head input { width: auto !important; }
-input:focus, select:focus, textarea:focus { outline: 3px solid rgba(109,0,224,.18); border-color: var(--primary); }
+input:focus, select:focus, textarea:focus { outline: 3px solid rgba(15, 119, 110,.18); border-color: var(--primary); }
 .st-field { margin-bottom: 14px; }
 .st-field label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
 .prefs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }

@@ -33,9 +33,9 @@ const initialsAvatar = (name) => {
   const letters = name.split(" ").filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
   const svg =
     `<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'>` +
-    `<rect width='200' height='200' fill='#efe9ff'/>` +
+    `<rect width='200' height='200' fill='#eefaf9'/>` +
     `<text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' ` +
-    `font-family='Arial' font-size='80' font-weight='700' fill='#6d00e0'>${letters}</text></svg>`;
+    `font-family='Arial' font-size='80' font-weight='700' fill='#0f776e'>${letters}</text></svg>`;
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 };
 

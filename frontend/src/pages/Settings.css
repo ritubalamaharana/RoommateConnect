@@ -9,7 +9,7 @@
   background: transparent; box-shadow: none; color: var(--muted); font-size: 14px; font-weight: 600; text-align: left;
 }
 .sx .sx-nav button:hover { color: var(--ink); background: rgba(128, 128, 160, .1); }
-.sx .sx-nav button.on { color: var(--primary); background: rgba(109, 0, 224, .1); }
+.sx .sx-nav button.on { color: var(--primary); background: rgba(15, 119, 110, .1); }
 
 .sx-card { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
 .sx-card--danger { border-color: rgba(229, 51, 61, .4); }
@@ -74,7 +74,7 @@
 .sx-label { display: block; font-size: 14px; margin-bottom: 10px; }
 .sx-options { display: flex; flex-direction: column; gap: 10px; }
 .sx-option { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
-.sx-option.on { border-color: var(--primary); background: rgba(109, 0, 224, .07); }
+.sx-option.on { border-color: var(--primary); background: rgba(15, 119, 110, .07); }
 .sx .sx-option input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--primary); flex: none; }
 .sx-option strong { display: block; font-size: 14px; }
 .sx-option small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }

@@ -12,7 +12,7 @@ export default function AuthLayout() {
         <div className="auth__side-inner">
           <Link to="/" className="logo logo--light">
             <span className="logo__icon"><i></i><i></i></span>
-            <span>RoomMate <b>Connect</b></span>
+            <span>Roommate<b>Connect</b></span>
           </Link>
 
           <div className="auth__pitch">
@@ -21,7 +21,7 @@ export default function AuthLayout() {
             <p>Find compatible roommates and homes, all in one place.</p>
           </div>
 
-          <small className="auth__copy">© {new Date().getFullYear()} RoomMate Connect</small>
+          <small className="auth__copy">© {new Date().getFullYear()} RoommateConnect</small>
         </div>
       </aside>
 

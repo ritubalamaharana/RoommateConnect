@@ -25,7 +25,7 @@ export default function Navbar() {
       <div className="container nav__inner">
         <Link to="/" className="logo">
           <span className="logo__icon"><i></i><i></i></span>
-          <span>RoomMate <b>Connect</b></span>
+          <span>Roommate<b>Connect</b></span>
         </Link>
 
         <nav className={"nav__links" + (open ? " open" : "")}>

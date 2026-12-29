@@ -2,7 +2,7 @@
 
 /* header card: banner, photo, name and buttons */
 .profile__hero { overflow: hidden; margin-bottom: 18px; }
-.profile__banner { height: 110px; background: linear-gradient(120deg, #c8c2ff 0%, #e2cdfb 45%, #b8e6f6 75%, #8ff0dc 100%); }
+.profile__banner { height: 110px; background: #115e59; }
 .profile__head { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 18px; padding: 0 24px 22px; }
 .profile__photo { position: relative; width: 112px; height: 112px; margin-top: -48px; }
 .profile__photo .av { display: flex; align-items: center; justify-content: center; width: 112px; height: 112px; object-fit: cover; border-radius: 50%; border: 4px solid var(--card, #fff); }
@@ -10,7 +10,7 @@
 .profile__who { flex: 1; min-width: 220px; }
 .profile__who h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
 .profile__who p { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.profile__tag { background: rgba(109, 0, 224, .1); color: var(--primary); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+.profile__tag { background: rgba(15, 119, 110, .1); color: var(--primary); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
 .profile__email { font-size: 13px; color: var(--muted); }
 .profile__actions { display: flex; gap: 10px; }
 .profile__btn, .profile__cancel { padding: 11px 22px; border-radius: 12px; font-size: 14px; font-weight: 700; }

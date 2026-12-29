@@ -1,5 +1,5 @@
 .gr-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap; }
-.gr-create { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 12px; background: var(--primary); color: #fff; font-size: 14px; font-weight: 700; box-shadow: 0 10px 22px rgba(109, 0, 224, .3); }
+.gr-create { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 12px; background: var(--primary); color: #fff; font-size: 14px; font-weight: 700; box-shadow: 0 10px 22px rgba(15, 119, 110, .3); }
 .gr-form { display: flex; gap: 10px; margin-top: 20px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
 .gr-form input { flex: 1; height: 42px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; font-family: inherit; font-size: 13px; outline: none; }
 .gr-form input:focus { border-color: var(--primary); }
@@ -8,13 +8,13 @@
 .gr-tabs { display: flex; gap: 28px; margin: 28px 0 24px; border-bottom: 1px solid var(--line); }
 .gr-tab { display: flex; align-items: center; gap: 8px; padding: 0 0 14px; margin-bottom: -1px; background: none; font-size: 13px; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; }
 .gr-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
-.gr-count { background: #efe9ff; color: var(--primary); font-size: 11px; font-weight: 700; min-width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; }
+.gr-count { background: #eefaf9; color: var(--primary); font-size: 11px; font-weight: 700; min-width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; }
 .gr-count--warn { background: #fff4d6; color: #b7791f; }
 
-.gr-banner { background: linear-gradient(110deg, #4b00a8 0%, #6d00e0 60%, #7a00ea 100%); border-radius: 20px; padding: 28px 32px; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.gr-banner { background: #0c5953; border-radius: 20px; padding: 28px 32px; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 .gr-banner__row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .gr-banner h2 { font-size: 24px; font-weight: 600; }
-.gr-banner p { font-size: 12px; color: #dccdff; margin-top: 8px; }
+.gr-banner p { font-size: 12px; color: #daf3f0; margin-top: 8px; }
 .gr-pill { background: var(--mint); color: var(--green); font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 999px; }
 .gr-open { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 24px; border-radius: 12px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 700; }
 

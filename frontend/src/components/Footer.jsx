@@ -8,7 +8,7 @@ export default function Footer() {
         <div>
           <div className="logo logo--light">
             <span className="logo__icon"><i></i><i></i></span>
-            <span>RoomMate <b>Connect</b></span>
+            <span>Roommate<b>Connect</b></span>
           </div>
           <p className="footer__tag">Find Your Space. Find Your People.</p>
         </div>

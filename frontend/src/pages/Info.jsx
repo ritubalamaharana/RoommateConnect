@@ -1,7 +1,7 @@
 const pages = {
   about: {
     title: "About us",
-    intro: "RoomMate Connect helps people find compatible roommates and rental homes.",
+    intro: "RoommateConnect helps people find compatible roommates and rental homes.",
     sections: [
       ["The problem", "Finding a room is hard, and finding the right person to share it with is harder."],
       ["What we do", "We match people on budget, location, move-in date, room type and lifestyle habits."],
@@ -32,7 +32,7 @@ const pages = {
   },
   privacy: {
     title: "Privacy",
-    intro: "How your information is used on RoomMate Connect.",
+    intro: "How your information is used on RoommateConnect.",
     sections: [
       ["What we store", "Your account, profile, listing and visit details, so the service can work."],
       ["Passwords", "Passwords are stored in hashed form."],

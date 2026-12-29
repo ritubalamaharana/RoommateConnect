@@ -12,7 +12,7 @@
   display: grid;
   place-items: center;
   height: 165px;
-  background: linear-gradient(135deg, #eeeafe, #faf6ff);
+  background: #eefaf9;
 }
 
 .roommate-card__avatar {
@@ -53,7 +53,7 @@
 .rcard { background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; transition: box-shadow .25s, transform .25s; }
 .rcard:hover { box-shadow: 0 16px 40px rgba(18, 18, 43, .08); transform: translateY(-3px); }
 
-.rcard__top { position: relative; height: 166px; display: flex; align-items: flex-end; justify-content: center; background: linear-gradient(135deg, #ebe6ff 0%, #f5f0ff 55%, #fbf9ff 100%); }
+.rcard__top { position: relative; height: 166px; display: flex; align-items: flex-end; justify-content: center; background: #ecf9f8; }
 .rcard__top img { width: 126px; height: 146px; object-fit: cover; border-radius: 63px 63px 16px 16px; }
 .rcard__match { position: absolute; top: 14px; right: 14px; background: #fff; border-radius: 14px; padding: 8px 14px; text-align: center; box-shadow: 0 8px 20px rgba(18, 18, 43, .08); }
 .rcard__match b { display: block; color: var(--green); font-size: 15px; }
@@ -70,11 +70,11 @@
 .rcard__facts strong { font-size: 11px; }
 
 .rcard__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
-.rcard__tags span { background: #efe9ff; color: var(--primary); font-size: 11px; font-weight: 700; padding: 7px 14px; border-radius: 999px; }
+.rcard__tags span { background: #eefaf9; color: var(--primary); font-size: 11px; font-weight: 700; padding: 7px 14px; border-radius: 999px; }
 
 .rcard__actions { display: flex; gap: 10px; }
 .rcard__connect, .rcard__msg { flex: 1; height: 42px; border-radius: 12px; font-size: 13px; font-weight: 700; display: grid; place-items: center; }
-.rcard__connect { background: var(--primary); color: #fff; box-shadow: 0 8px 18px rgba(109, 0, 224, .25); }
+.rcard__connect { background: var(--primary); color: #fff; box-shadow: 0 8px 18px rgba(15, 119, 110, .25); }
 .rcard__connect.sent { background: var(--mint); color: var(--green); box-shadow: none; }
 .rcard__msg { border: 1px solid var(--line); background: #fff; color: var(--ink); }
 .rcard__msg:hover { border-color: var(--primary); color: var(--primary); }

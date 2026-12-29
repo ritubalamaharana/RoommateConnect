@@ -17,3 +17,7 @@
   .msx.msx--open .ms-chat { display: flex; }
   .msx button.msx-back { display: grid; place-items: center; border: 0; background: none; color: var(--ink); }
 }
+/* message box hamesha neeche dikhe */
+.ms.msx { grid-template-rows: minmax(0, 1fr); }
+.msx .ms-list, .msx .ms-chat, .msx .ms-body { min-height: 0; }
+.msx .ms-chat__head, .msx .ms-input { flex-shrink: 0; }

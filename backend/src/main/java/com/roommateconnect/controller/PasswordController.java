@@ -3,6 +3,7 @@ package com.roommateconnect.controller;
 import com.roommateconnect.dto.ApiResponse;
 import com.roommateconnect.dto.ResendVerificationRequest;
 import com.roommateconnect.dto.ResetPasswordRequest;
+import com.roommateconnect.service.EmailThrottleService;
 import com.roommateconnect.service.PasswordResetService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,9 +19,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class PasswordController {
 
     private final PasswordResetService service;
+    private final EmailThrottleService throttle;
 
     @PostMapping("/forgot-password")
     public ResponseEntity<ApiResponse<Void>> forgot(@Valid @RequestBody ResendVerificationRequest request) {
+        throttle.check(request.email());
         service.request(request.email());
         return ResponseEntity.ok(ApiResponse.<Void>success(
                 "If the account exists, a reset link has been sent", null));

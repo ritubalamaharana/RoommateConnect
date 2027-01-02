@@ -9,6 +9,7 @@ import com.roommateconnect.dto.RegisterRequest;
 import com.roommateconnect.dto.ResendVerificationRequest;
 import com.roommateconnect.dto.UserResponse;
 import com.roommateconnect.dto.VerifyEmailRequest;
+import com.roommateconnect.service.EmailThrottleService;
 import com.roommateconnect.service.AuthService;
 import com.roommateconnect.service.EmailVerificationService;
 import jakarta.validation.Valid;
@@ -30,6 +31,7 @@ public class AuthController {
 
     private final AuthService authService;
     private final EmailVerificationService emailVerificationService;
+    private final EmailThrottleService emailThrottle;
 
     @PostMapping("/register")
     public ResponseEntity<ApiResponse<UserResponse>> register(@Valid @RequestBody RegisterRequest request) {
@@ -66,6 +68,7 @@ public class AuthController {
     @PostMapping("/resend-verification")
     public ResponseEntity<ApiResponse<Void>> resendVerification(
             @Valid @RequestBody ResendVerificationRequest request) {
+        emailThrottle.check(request.email());
         emailVerificationService.resend(request.email());
         return ResponseEntity.ok(ApiResponse.<Void>success(
                 "If the account exists and is not verified, a new link has been sent", null));

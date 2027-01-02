@@ -1,15 +1,13 @@
 import { useEffect, useState } from "react";
+import { api } from "../api/client";
 import "./Extras.css";
 
-const base = import.meta.env.VITE_API_URL || "http://localhost:8080/api/v1";
-
-// Changes after every upload or remove, so all avatars load the new photo
 let stamp = 0;
 window.addEventListener("photo-changed", () => (stamp = Date.now()));
 
 export default function Avatar({ userId, name = "?", size = 40, onStatus }) {
   const [version, setVersion] = useState(stamp);
-  const [failed, setFailed] = useState("");
+  const [photo, setPhoto] = useState({ key: "", url: "" });
 
   useEffect(() => {
     const sync = () => setVersion(Date.now());
@@ -17,15 +15,30 @@ export default function Avatar({ userId, name = "?", size = 40, onStatus }) {
     return () => window.removeEventListener("photo-changed", sync);
   }, []);
 
-  const src = `${base}/photos/${userId}?v=${version}`;
+  const key = `${userId}-${version}`;
+  useEffect(() => {
+    if (!userId) return;
+    let active = true;
+    api(`/photos/${userId}`)
+      .then((url) => {
+        if (!active) return;
+        setPhoto({ key, url: url ?? "" });
+        if (!url) onStatus?.(false);
+      })
+      .catch(() => active && setPhoto({ key, url: "" }));
+    return () => {
+      active = false;
+    };
+  }, [userId, key]);
+
   const style = { width: size, height: size, fontSize: size * 0.4 };
 
-  if (!userId || failed === src)
+  if (!userId || photo.key !== key || !photo.url)
     return <span className="av" style={style}>{name.trim().charAt(0).toUpperCase()}</span>;
 
   return (
-    <img className="av" style={style} src={src} alt={name}
+    <img className="av" style={style} src={photo.url} alt={name}
       onLoad={() => onStatus?.(true)}
-      onError={() => { setFailed(src); onStatus?.(false); }} />
+      onError={() => { setPhoto({ key, url: "" }); onStatus?.(false); }} />
   );
 }

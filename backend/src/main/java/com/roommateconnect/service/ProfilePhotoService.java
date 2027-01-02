@@ -2,6 +2,7 @@ package com.roommateconnect.service;
 
 import com.roommateconnect.entity.UserPhoto;
 import com.roommateconnect.exception.BadRequestException;
+import com.roommateconnect.repository.UserBlockRepository;
 import com.roommateconnect.repository.UserPhotoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,6 +18,7 @@ public class ProfilePhotoService {
     private final UserPhotoRepository photos;
     private final ImageStorageService storage;
     private final ActiveUserService activeUserService;
+    private final UserBlockRepository blocks;
 
     public void upload(Long userId, MultipartFile file) {
         activeUserService.loadActiveUser(userId);
@@ -49,7 +51,12 @@ public class ProfilePhotoService {
         });
     }
 
-    public Optional<String> url(Long userId) {
+    public Optional<String> url(Long viewerId, Long userId) {
+        activeUserService.loadActiveUser(viewerId);
+        if (blocks.existsByBlockerIdAndBlockedId(viewerId, userId)
+                || blocks.existsByBlockerIdAndBlockedId(userId, viewerId)) {
+            return Optional.empty();
+        }
         return photos.findById(userId).map(UserPhoto::getUrl);
     }
 }

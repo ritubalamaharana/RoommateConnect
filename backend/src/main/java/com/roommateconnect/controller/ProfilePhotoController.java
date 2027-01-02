@@ -3,14 +3,11 @@ package com.roommateconnect.controller;
 import com.roommateconnect.dto.ApiResponse;
 import com.roommateconnect.service.ProfilePhotoService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.net.URI;
 
 @RestController
 @RequestMapping("/api/v1/photos")
@@ -33,9 +30,8 @@ public class ProfilePhotoController {
     }
 
     @GetMapping("/{userId}")
-    public ResponseEntity<Void> view(@PathVariable Long userId) {
-        return service.url(userId)
-                .map(url -> ResponseEntity.status(HttpStatus.FOUND).location(URI.create(url)).<Void>build())
-                .orElseGet(() -> ResponseEntity.notFound().build());
+    public ResponseEntity<ApiResponse<String>> view(@AuthenticationPrincipal Jwt jwt, @PathVariable Long userId) {
+        String url = service.url(Long.valueOf(jwt.getSubject()), userId).orElse(null);
+        return ResponseEntity.ok(ApiResponse.success("Photo", url));
     }
 }
